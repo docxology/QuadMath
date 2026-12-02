@@ -21,6 +21,13 @@ dev = [
 ]
 
 [tool.uv]
+# Keep the established scientific lock below 3.15 and use native wheels on 3.15+.
+constraint-dependencies = [
+    "numpy>=2.5.5; python_version >= '3.15'",
+    "matplotlib>=3.11.2; python_version >= '3.15'",
+    "contourpy>=1.4.0; python_version >= '3.15'",
+    "kiwisolver>=1.5.1; python_version >= '3.15'",
+]
 
 [tool.pytest.ini_options]
 addopts = "-q"
