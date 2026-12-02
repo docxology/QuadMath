@@ -156,9 +156,10 @@ than treating four basis vectors as a packing neighborhood.
 ### Build (PDF)
 
 The shell renderer requires `pandoc`, `xelatex`, `fontconfig` (`fc-list`),
-DejaVu Serif and DejaVu Sans Mono. On macOS install Pandoc, TeX Live/MacTeX,
-fontconfig and DejaVu; on Debian/Ubuntu install `pandoc texlive-xetex
-texlive-fonts-recommended fontconfig fonts-dejavu`.
+DejaVu Serif and DejaVu Sans Mono. The default figure generation also
+requires `ffmpeg` on `PATH` to write MP4 animations. On macOS install Pandoc,
+TeX Live/MacTeX, fontconfig, DejaVu and FFmpeg. On Debian/Ubuntu install
+`pandoc texlive-xetex texlive-fonts-recommended fontconfig fonts-dejavu ffmpeg`.
 
 ```bash
 # Deliberately writes checkout artifacts and updates the canonical API glossary.
