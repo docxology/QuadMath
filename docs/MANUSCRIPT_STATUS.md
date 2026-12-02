@@ -84,7 +84,9 @@ BibTeX, and Poppler. This workflow renders the manuscript projection with
 its committed figures and a fresh geometry evidence record. The published
 archives and the independent local shell recipe retain their own provenance.
 
-Run from a clean QuadMath checkout.
+Start from a clean QuadMath checkout. Run the equation linker on the matched
+Stage 03 PDF and HTML before Stage 04 records their fingerprints.
+[HTML equation linking](manuscript/README.md#link-equations-in-the-template-html-reader)
 
 ```bash
 set -e
@@ -109,6 +111,10 @@ cp docs/figures/*.png output/figures/
 cd "$renderer"
 uv sync --locked
 uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/QuadMath
+(
+  cd "$renderer/projects/working/QuadMath"
+  uv run --frozen --python 3.13 python quadmath/scripts/link_web_equations.py output
+)
 uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/QuadMath
 printf '%s\n' "$renderer/projects/working/QuadMath/output"
 ```
