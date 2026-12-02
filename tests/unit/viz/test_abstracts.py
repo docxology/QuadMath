@@ -4,28 +4,35 @@ from __future__ import annotations
 import matplotlib.pyplot as plt
 import numpy as np
 import pytest
+from matplotlib.projections import get_projection_class, register_projection
 
 import quadmath.viz.abstracts as abstracts
 from quadmath.core.quadray import DEFAULT_EMBEDDING, IVM_NEIGHBOR_MOVES
-from quadmath.viz._common import save_figure
 
 
-def test_rendered_basis_endpoints_and_thirteen_sphere_contacts(tmp_path, monkeypatch):
-    """Inspect the actual artists passed to the real PNG/SVG writers."""
-    figures = []
+def test_rendered_basis_endpoints_and_thirteen_sphere_contacts(tmp_path):
+    """Inspect the artists and meshes that produce the real PNG and SVG."""
+    panels = []
+    sphere_vertices = {}
+    projection = get_projection_class("3d")
 
-    def observe_real_save(fig, path, **kwargs):
-        if not figures:
-            figures.append(fig)
-        save_figure(fig, path, **kwargs)
+    class ObservedAxes3D(projection):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            panels.append(self)
 
-    monkeypatch.setattr(abstracts, "save_figure", observe_real_save)
+        def plot_surface(self, x, y, z, **kwargs):
+            surface = super().plot_surface(x, y, z, **kwargs)
+            sphere_vertices[surface] = np.stack((x, y, z), axis=-1)
+            return surface
+
     caller_figure = plt.figure()
     before = plt.get_fignums()
+    register_projection(ObservedAxes3D)
     try:
         abstracts.render_quadray_abstract(str(tmp_path / "abstract.png"))
         assert plt.get_fignums() == before
-        basis, packing = figures[0].axes
+        basis, packing = panels
         embedding = np.asarray(DEFAULT_EMBEDDING)
         arrows = {artist.get_gid(): artist for artist in basis.collections}
         for name, endpoint in zip("ABCD", embedding.T):
@@ -48,9 +55,8 @@ def test_rendered_basis_endpoints_and_thirteen_sphere_contacts(tmp_path, monkeyp
                    if (artist.get_gid() or "").startswith("fcc-sphere-")]
         assert len(spheres) == 13
         for center, surface in zip(centers, spheres):
-            # Poly3DCollection's homogeneous mesh vertices are the actual sphere
-            # surface samples; every point must have the declared radius sqrt(2).
-            np.testing.assert_allclose(np.sum((surface._vec[:3].T - center) ** 2, axis=1), 2)
+            vertices = sphere_vertices[surface]
+            np.testing.assert_allclose(np.sum((vertices - center) ** 2, axis=-1), 2)
         distances_squared = np.sum((centers[:, None] - centers[None, :]) ** 2, axis=2)
         assert np.min(distances_squared[np.triu_indices(13, 1)]) == 8
         for axis in (basis, packing):
@@ -59,6 +65,7 @@ def test_rendered_basis_endpoints_and_thirteen_sphere_contacts(tmp_path, monkeyp
             np.testing.assert_allclose(axis.get_box_aspect() / spans,
                                        np.full(3, axis.get_box_aspect()[0] / spans[0]))
     finally:
+        register_projection(projection)
         plt.close(caller_figure)
 
 
