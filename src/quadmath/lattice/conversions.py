@@ -187,7 +187,8 @@ def xyz_to_quadray_canonical(
     xyz is {y + t*(1,1,1,1) : t in Z} where y = (x1, x2, x3, 0) is the
     particular preimage solved on columns 0-2; the min-0 representative of
     that fiber is unique, so the tie-break is deterministic (the same rule as
-    :meth:`quadray.Quadray.normalize`).
+    :meth:`quadray.Quadray.normalize`). For the built-in default matrix, the
+    inverse reduces to three exact half-sums or half-differences.
 
     Rank lemma: with all row sums 0, C3 = -(C0+C1+C2) holds, so rank(M) = 3
     iff det[C0 C1 C2] != 0; the integrality of (x1, x2, x3) is then exactly
@@ -223,36 +224,46 @@ def xyz_to_quadray_canonical(
     if length != 3:
         raise ValueError(f"xyz must have length 3, got {length}")
     vec = [_exact_fraction(v) for v in xyz]
-    arr = _validate_embedding(M)
-    rows = [
-        [_exact_fraction(arr[j][i]) for i in range(4)]
-        for j in range(3)
-    ]
-    for j, row in enumerate(rows):
-        row_sum = row[0] + row[1] + row[2] + row[3]
-        if row_sum != 0:
-            raise ValueError(
-                f"embedding row {j} does not sum to exactly 0 "
-                f"(got {row_sum}); normalization must preserve the image point"
-            )
-    # System C0*x1 + C1*x2 + C2*x3 = xyz (the particular preimage has 4th coord 0):
-    # A[j][k] = C_k[j] = rows[j][k] is the top-left 3x3 block of the embedding.
-    A = tuple(
-        (row[0], row[1], row[2]) for row in rows
-    )
-    det = _det3(A)
-    if det == 0:
-        raise ValueError(
-            "embedding has rank < 3 (determinant of columns 0-2 is 0); "
-            "cannot solve for a unique preimage"
-        )
-    pre: list = []
-    for k in range(3):
-        replaced = tuple(
-            tuple(vec[j] if kk == k else A[j][kk] for kk in range(3))
+    if (
+        M is None
+        and quadray.DEFAULT_EMBEDDING is quadray._BUILTIN_XYZ_EMBEDDING
+        and len(vec) == 3
+        and all(type(value) is Fraction for value in vec)
+    ):
+        # With d = 0, the built-in rows give y + z = 2a, y - x = 2b, and z - x = 2c.
+        x, y, z = vec
+        pre = [(y + z) / 2, (y - x) / 2, (z - x) / 2]
+    else:
+        arr = _validate_embedding(M)
+        rows = [
+            [_exact_fraction(arr[j][i]) for i in range(4)]
             for j in range(3)
+        ]
+        for j, row in enumerate(rows):
+            row_sum = row[0] + row[1] + row[2] + row[3]
+            if row_sum != 0:
+                raise ValueError(
+                    f"embedding row {j} does not sum to exactly 0 "
+                    f"(got {row_sum}); normalization must preserve the image point"
+                )
+        # System C0*x1 + C1*x2 + C2*x3 = xyz (the particular preimage has 4th coord 0):
+        # A[j][k] = C_k[j] = rows[j][k] is the top-left 3x3 block of the embedding.
+        A = tuple(
+            (row[0], row[1], row[2]) for row in rows
         )
-        pre.append(_det3(replaced) / det)
+        det = _det3(A)
+        if det == 0:
+            raise ValueError(
+                "embedding has rank < 3 (determinant of columns 0-2 is 0); "
+                "cannot solve for a unique preimage"
+            )
+        pre = []
+        for k in range(3):
+            replaced = tuple(
+                tuple(vec[j] if kk == k else A[j][kk] for kk in range(3))
+                for j in range(3)
+            )
+            pre.append(_det3(replaced) / det)
     if any(x.denominator != 1 for x in pre):
         raise ValueError(
             f"xyz {tuple(vec)} is not in the embedding image "
