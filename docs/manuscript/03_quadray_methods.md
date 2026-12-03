@@ -14,7 +14,7 @@ The methods presented here rest on three interconnected mathematical frameworks.
 - **Fuller.4D**: Synergetics/Quadray coordinates with integer lattice constraints and IVM unit conventions
 
 ### Key Mathematical Principles
-- **Rational volume quantization**: Lattice constraints quantize tetrahedral volumes to exact quarter-unit (1/4-grain) rationals in IVM units — integral for unit-tetra tilings, e.g. $\tfrac14$ for the primitive tetrahedron
+- **Rational volume quantization**. Integer Quadray vertices give exact multiples of one quarter of the IVM unit. The primitive tetrahedron has volume $\tfrac14$. Tetrahedra whose vertices all lie in the same FCC coset have whole-unit volumes.
 - **Coordinate bridges**: The declared rank-three embedding supplies distances and scale-dependent volume conversion; it is not an isometry from four independent Euclidean axes.
 - **Information geometry**: Fisher metric provides Riemannian structure for optimization on parameter manifolds
 - **Exact arithmetic**: Bareiss algorithm ensures determinant calculations remain exact for integer inputs
@@ -34,7 +34,7 @@ The three 4D frameworks serve distinct but complementary roles in our implementa
 
 - **Einstein.4D provides the analogy**: Information geometry uses the positive-semidefinite Fisher metric on parameter space, not the indefinite Minkowski metric. Natural-gradient descent is metric-aware; its trajectories are not generally geodesics.
 
-- **Fuller.4D provides the constraints**: The Quadray coordinate system and IVM lattice impose integer constraints that enable exact arithmetic and discrete optimization. The synergetics unit conventions (regular tetrahedron volume = 1) create a quantized geometry where volumes are exact rationals on the 1/4 grid — integral for tetrahedra tiling unit IVM tetras, $\tfrac14$-grain otherwise.
+- **Fuller.4D provides the constraints**: The Quadray coordinate system and IVM lattice impose integer constraints that enable exact arithmetic and discrete optimization. In the IVM volume convention, the regular contact tetrahedron has volume 1. The quarter-unit grid also includes the four equal-volume tetrahedra formed by joining its integer Quadray centroid to the four faces.
 
 This multi-framework approach allows us to:
 1. Use standard Euclidean methods for volume calculations where relevant or already in use (Coxeter.4D)

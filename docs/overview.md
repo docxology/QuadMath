@@ -37,7 +37,7 @@ Only the marked API-glossary block is regenerated from Python. Other prose
 requires source-informed maintenance. The template projection has a
 [separate guide](manuscript/README.md) and [status](MANUSCRIPT_STATUS.md); do not
 hand-edit copied chapters or figures. A fresh render is not the historical
-version-1 PDF archived on [Zenodo](https://zenodo.org/records/16887791).
+version-1 PDF archived on [Zenodo](https://zenodo.org/records/16887800).
 
 ## Output policy
 

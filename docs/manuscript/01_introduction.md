@@ -55,7 +55,7 @@ For comprehensive background resources, computational implementations, and relat
 
 ## Reproducibility and Data Availability
 
-- The manuscript Markdown and code to generate the PDF are available on the project repository (`QuadMath` on GitHub, `@docxology` username). See the repository home page for source, figures, and scripts: [QuadMath repository](https://github.com/docxology/QuadMath). The repository is also archived on [Zenodo record 16887791](https://zenodo.org/records/16887791) with DOI 10.5281/zenodo.16887791 [@quadmath_zenodo].
+- The manuscript Markdown and code to generate the PDF are available on the project repository (`QuadMath` on GitHub, `@docxology` username). See the repository home page for source, figures, and scripts: [QuadMath repository](https://github.com/docxology/QuadMath). Zenodo preserves the [0.1 software snapshot](https://zenodo.org/records/16887791). The [v1 manuscript PDF](https://zenodo.org/records/16887800) has its own DOI [@quadmath_zenodo].
 - The manuscript is licensed under the Apache License 2.0. See the [LICENSE](https://github.com/docxology/QuadMath/blob/main/LICENSE) file for details.
 - Numerical regressions and external reference implementations provide comparison routes, not an assertion that all external projects have been cross-validated against this checkout.
 - Figure scripts under `quadmath/scripts/` normally write to `quadmath/output/`; `QUADMATH_OUTPUT_DIR` selects an isolated output root. CSV/NPZ companions are script-specific.

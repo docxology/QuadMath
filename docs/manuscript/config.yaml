@@ -14,7 +14,7 @@ authors:
     corresponding: true
 
 publication:
-  doi: "10.5281/zenodo.16887791" # concept DOI — stable citation
+  doi: "10.5281/zenodo.16887800" # DOI of the archived v1 manuscript PDF
   github_repository: "docxology/QuadMath"
   repository_url: "https://github.com/docxology/QuadMath"
 
