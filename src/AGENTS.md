@@ -2,6 +2,8 @@
 
 `src/quadmath/` is the wheel's runtime package. See the [module map](README.md),
 [root rules](../AGENTS.md) and [workflow](../docs/workflow.md).
+Changes to core geometry and arithmetic also follow the
+[core contributor guide](quadmath/core/AGENTS.md).
 
 ## Before changing a public method
 
