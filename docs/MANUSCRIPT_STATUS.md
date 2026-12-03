@@ -70,8 +70,7 @@ The local macOS build previously failed to load the required DejaVu fonts;
 source validation or an alternate-font diagnostic is not evidence that this
 production-font build succeeded.
 
-The historical Zenodo deposit, DOI `10.5281/zenodo.16887791`, and immutable
-GitHub release assets identify their own archived versions. Neither their page
+Zenodo preserves the [v1 manuscript PDF](https://zenodo.org/records/16887800) and the [0.1 software snapshot](https://zenodo.org/records/16887791) in separate deposits. GitHub release assets identify their archived versions. Neither their page
 counts nor old render/test statistics describe a changed `main` checkout.
 Current release and verification boundaries are in the [changelog](../CHANGELOG.md)
 and [suite guide](https://github.com/docxology/symergetics/blob/main/docs/synergetics-suite.md).

@@ -1,7 +1,7 @@
 # QuadMath Documentation: Operational Guides and Canonical Mathematics
 
 This index describes the development checkout, not a frozen package release or
-a new receipt for the [archived manuscript DOI](https://zenodo.org/records/16887791).
+a new receipt for the [archived manuscript DOI](https://zenodo.org/records/16887800).
 
 ## Choose a task
 

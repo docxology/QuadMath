@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/docxology/QuadMath/actions/workflows/verify.yml"><img alt="verify.yml workflow status on main" src="https://github.com/docxology/QuadMath/actions/workflows/verify.yml/badge.svg?branch=main"></a>
-  <a href="https://doi.org/10.5281/zenodo.16887791"><img alt="Digital Object Identifier (DOI), manuscript record: 10.5281/zenodo.16887791" src="https://zenodo.org/badge/DOI/10.5281/zenodo.16887791.svg"></a>
+  <a href="https://doi.org/10.5281/zenodo.16887800"><img alt="Digital Object Identifier (DOI), v1 manuscript: 10.5281/zenodo.16887800" src="https://zenodo.org/badge/DOI/10.5281/zenodo.16887800.svg"></a>
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
   <img alt="Requires Python 3.11 or newer" src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white">
 </p>
@@ -14,7 +14,7 @@ geometry, not four independent Euclidean axes.
 
 **Repository:** [docxology/QuadMath](https://github.com/docxology/QuadMath) ·
 **License:** [Apache-2.0](LICENSE) ·
-**Manuscript DOI:** [10.5281/zenodo.16887791](https://zenodo.org/records/16887791)
+**Archived manuscript DOI:** [10.5281/zenodo.16887800](https://zenodo.org/records/16887800)
 
 ## Rank-Three Quadrays and FCC Contact Geometry
 
@@ -25,12 +25,7 @@ See [figure destinations and reproduction](#figure-and-manuscript-generation).
 
 ## Status & Next Actions
 
-This checkout prepares QuadMath **0.7.0**; release availability and assets belong
-to [GitHub releases](https://github.com/docxology/QuadMath/releases), with current
-verification in [workflow runs](https://github.com/docxology/QuadMath/actions).
-The version-1 manuscript archived on Zenodo and the `0.6.0` package release
-remain historical artifacts; a fresh render does not reproduce the archived
-PDF or change its DOI. See the [release notes](CHANGELOG.md),
+This checkout declares version **0.7.0**. The published [0.7.0 release](https://github.com/docxology/QuadMath/releases/tag/0.7.0) includes the wheel, source distribution, PDF, TeX, and verification receipts. [Workflow runs](https://github.com/docxology/QuadMath/actions) report verification by commit. The [v1 manuscript PDF](https://zenodo.org/records/16887800) is a separate 2025 deposit. See the [release notes](CHANGELOG.md),
 [manuscript status](docs/MANUSCRIPT_STATUS.md) and [backlog](docs/maintenance.md).
 Test counts and coverage results belong to dated run receipts, not permanent
 claims about this checkout.
@@ -202,9 +197,10 @@ addition to successful saves.
 
 ```bibtex
 @software{quadmath2025,
-  title={QuadMath: Analytical Review of Quadray Coordinates (4D)},
-  author={docxology},
+  title={QuadMath},
+  author={Friedman, Daniel Ari},
   year={2025},
+  version={0.1},
   url={https://github.com/docxology/QuadMath},
   doi={10.5281/zenodo.16887791},
   license={Apache-2.0}
