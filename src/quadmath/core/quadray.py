@@ -111,10 +111,20 @@ def to_xyz(
     Linear combinations are evaluated exactly. Rational coordinates with
     rational embedding rows retain rational results; rows containing floating
     data round once after interpreting finite coefficients as exact binary
-    rationals. If every row sums to exactly zero, the common gauge is removed
-    first. Nongauge and rank-deficient embeddings retain their ordinary linear
-    map. Invalid embedding shapes raise ValueError.
+    rationals. Rows that sum to zero cancel any common gauge exactly.
+    Nongauge and rank-deficient embeddings retain their ordinary linear map.
+    Invalid embedding shapes raise ValueError.
     """
+    if embedding is _BUILTIN_XYZ_EMBEDDING and type(q) is Quadray:
+        values = q.as_tuple()
+        if all(type(value) is int for value in values):
+            # The built-in rows cancel the common gauge exactly.
+            a, b, c, d = values
+            return (
+                _float_metric(Fraction(a - b - c + d)),
+                _float_metric(Fraction(a + b - c - d)),
+                _float_metric(Fraction(a - b + c - d)),
+            )
     r0, r1, r2 = _xyz_tuple(embedding)
     if all(_row_sum_is_zero(row) for row in (r0, r1, r2)):
         q = q.normalize()
@@ -183,6 +193,7 @@ DEFAULT_EMBEDDING: Tuple[Tuple[float, float, float, float], ...] = (
     (1.0, 1.0, -1.0, -1.0),
     (1.0, -1.0, 1.0, -1.0),
 )
+_BUILTIN_XYZ_EMBEDDING = DEFAULT_EMBEDDING
 
 
 def _xyz_tuple(embedding: Iterable[Iterable[float]]) -> Tuple[Tuple[float, float, float, float], ...]:

@@ -798,6 +798,12 @@ def test_native_combinations_retain_resolved_cancellation_before_float_conversio
     assert dot_exact(q, r) == 2
 
 
+def test_default_embedding_preserves_signed_saturation_and_cancellation():
+    scale = 2**1100
+    point = Quadray(scale + 1, 2 * scale, 0, scale)
+    assert to_xyz(point, DEFAULT_EMBEDDING) == (1.0, math.inf, -math.inf)
+
+
 def test_dot_cancels_unrepresentable_products_before_rounding():
     length = 2**600
     q = Quadray(length, 0, 0, 0)
