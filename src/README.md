@@ -4,6 +4,9 @@
 checkout manuscript scripts, PDFs or Lean sources. Installation and explicit
 Python 3.13 setup are in the [root guide](../README.md#quick-start).
 
+The [core geometry guide](quadmath/core/README.md) explains how to choose
+between quadray labels, exact operations, and floating XYZ calculations.
+
 ## Module Map
 
 | Package/module | Responsibility | Canonical explanation |
