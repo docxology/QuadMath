@@ -9,8 +9,10 @@ Read [root guidance](../AGENTS.md) and [the documentation index](README.md).
 - `learning/`: runtime field/dynamics/evaluation operations with canonical links.
 - `analysis/`: timing/statistical methods and figure data provenance.
 - `lean/`: declaration/trust scope, not an undated green-build receipt.
-- `manuscript/`: scripted template-layout projection of `docs/chapters/`.
-  Canonical chapters and copied figures are not independently edited here.
+- `manuscript/`: scripted template-layout projection of `docs/chapters/`. Edit the canonical chapters.
+- `figures/`: generated assets staged by the [manuscript porter](manuscript/port_from_source.py).
+  Change the [owning figure generator](../quadmath/README.md#python-figure-recipes-with-isolated-outputs)
+  and re-port the outputs when a figure in the current documentation needs an update.
 - `MANUSCRIPT_STATUS.md`: projection/render evidence maintained by integration.
 
 ## Source-informed maintenance
@@ -29,8 +31,9 @@ receipts must identify their date/revision and not imply current status.
 
 ## Recipes and output safety
 
-Use explicit Python 3.13 commands, retaining `.python-version`. Isolated Python
-rendering sets a fresh `QUADMATH_OUTPUT_DIR`; the shell PDF/cleanup scripts do
+Use the checkout’s Python 3.15 pin for local figure recipes. Scientific
+integration commands select Python 3.13 explicitly. Isolated Python rendering
+sets a fresh `QUADMATH_OUTPUT_DIR`; the shell PDF/cleanup scripts do
 not share that override. Never purge or overwrite tracked/user-generated outputs.
 A projection port or PDF render can write beyond an apparent output directory;
 follow its real implementation and [workflow](workflow.md).
