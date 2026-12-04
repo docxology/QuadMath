@@ -30,19 +30,22 @@ truth. Start with [SPEC.md](specification.md),
 [API glossary](chapters/10_symbols_glossary.md).
 
 `docs/manuscript/` is a scripted projection with rewritten layout/figure paths;
-its numbered chapters and figures must not be independently edited.
+its numbered chapters come from the canonical source. The porter copies
+generated figures into `docs/figures/`. For figure recipes and the asset
+handoff, see the [figure tools](../quadmath/README.md#python-figure-recipes-with-isolated-outputs)
+and [projection guide](manuscript/README.md#port-only-the-current-source-do-not-retain-repair-shims).
 Operational pages link to canonical explanations rather than maintaining
 conflicting mathematical summaries or current test/file counts.
 
 ## Scientific commands and output safety
 
-Run from the repository root, explicitly selecting Python 3.13 while preserving
-the existing `.python-version` pin:
+Run this local figure recipe from the repository root. The commands use the
+checkout’s Python 3.15 pin in [`.python-version`](../.python-version).
 
 ```bash
-uv sync --python 3.13
+uv sync --locked
 QUADMATH_OUTPUT_DIR="$(mktemp -d)/quadmath-results" MPLBACKEND=Agg \
-  uv run --python 3.13 python quadmath/scripts/stats_gallery.py
+  uv run --locked python quadmath/scripts/stats_gallery.py
 ```
 
 This isolates cooperating **Python** generator outputs. The shell PDF renderer
