@@ -40,13 +40,15 @@ conflicting mathematical summaries or current test/file counts.
 
 ## Scientific commands and output safety
 
-Run this local figure recipe from the repository root. The commands use the
-checkout’s Python 3.15 pin in [`.python-version`](../.python-version).
+[Package metadata](../pyproject.toml) declares Python 3.11 or newer. The
+checkout’s [`.python-version`](../.python-version) pins the local default to
+Python 3.15. For this gallery, follow the [scientific workflow](workflow.md#figure-generation-without-tracked-output-writes)
+with locked Python 3.13 commands from the repository root.
 
 ```bash
-uv sync --locked
+uv sync --locked --python 3.13
 QUADMATH_OUTPUT_DIR="$(mktemp -d)/quadmath-results" MPLBACKEND=Agg \
-  uv run --locked python quadmath/scripts/stats_gallery.py
+  uv run --locked --python 3.13 python quadmath/scripts/stats_gallery.py
 ```
 
 This isolates cooperating **Python** generator outputs. The shell PDF renderer
