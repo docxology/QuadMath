@@ -9,6 +9,7 @@ a new receipt for the [archived manuscript DOI](https://zenodo.org/records/16887
 |---|---|
 | Install, import and orient yourself | [Root README](../README.md), [repository tour](overview.md) |
 | Understand runtime modules and exactness | [Source guide](../src/README.md), [architecture](architecture.md) |
+| Find package exports and output boundaries | [Python interfaces](api/README.md) |
 | Change code/docs safely, then integrate | [Workflow](workflow.md), [development checks](development/README.md), [tests](../tests/README.md) |
 | Fit fields, extend boundary values or identify trajectories | [Learning operations](learning/README.md) |
 | Measure runtime, analyze samples or render statistics figures | [Analysis operations](analysis/README.md) |
