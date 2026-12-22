@@ -28,10 +28,12 @@ the resource and glossary filenames. Other content, including the already-closed
 from the canonical source unchanged. Correct code anchors in the source;
 there is no separate repair-only version of chapter 09.
 
-Missing required assets fail. Port verification uses the shared relative-link
-and Markdown-fragment checker; it is not a semantic proof or an external URL
-crawler. Porting writes tracked projection files, so preserve unrelated local
-changes before regeneration.
+The porter copies only files named in `FIGURE_NAMES` in
+[`port_from_source.py`](port_from_source.py), including the graphical
+abstract's PNG and SVG, into `docs/figures/`. A missing named file raises
+`FileNotFoundError`. The porter writes the tracked projection and figure
+files before checking relative links and Markdown fragments. Preserve
+unrelated local changes or use a disposable checkout for regeneration.
 
 ## Inspect the vector abstract and numerical figure boundaries
 
@@ -54,10 +56,12 @@ unrendered changed checkout.
 
 Run this web-only step after Template Stage 03 has produced PDF and HTML
 together, and before Stage 04 records the output fingerprints. From the
-QuadMath checkout, pass that run's output directory.
+QuadMath checkout, use the Python 3.13 environment in the
+[pinned reader workflow](../MANUSCRIPT_STATUS.md#render-the-pinned-template-editions)
+and pass the output directory from that run.
 
 ```bash
-python quadmath/scripts/link_web_equations.py /path/to/QuadMath/output
+uv run --frozen --python 3.13 python quadmath/scripts/link_web_equations.py output
 ```
 
 The step reads numbered equation entries from the combined PDF's auxiliary

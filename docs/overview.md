@@ -2,7 +2,7 @@
 
 The [root guide](../README.md) covers installation and suite context; this tour
 shows where a change belongs. For mathematical conventions use
-[SPEC.md](specification.md), not a separate operational derivation.
+the [specification](specification.md).
 
 ## Runtime versus checkout tools
 
@@ -33,8 +33,9 @@ flowchart LR
     lean["lean handwritten integer models"] --> elaboration["separate Lean elaboration"]
 ```
 
-Only the marked API-glossary block is regenerated from Python. Other prose
-requires source-informed maintenance. The template projection has a
+The [canonical glossary](chapters/10_symbols_glossary.md) marks the Python
+API table between `BEGIN: AUTO-API-GLOSSARY` and `END: AUTO-API-GLOSSARY`.
+The glossary generator updates only that block. The template projection has a
 [separate guide](manuscript/README.md) and [status](MANUSCRIPT_STATUS.md); do not
 hand-edit copied chapters or figures. A fresh render is not the historical
 version-1 PDF archived on [Zenodo](https://zenodo.org/records/16887800).
@@ -43,10 +44,12 @@ version-1 PDF archived on [Zenodo](https://zenodo.org/records/16887800).
 
 Python path helpers honor `QUADMATH_OUTPUT_DIR`, enabling isolated figures and
 wheel consumers without repository lookup. The shell renderer fixes PDF/TeX
-paths under `quadmath/output/` and updates the canonical glossary. Its cleanup
-script removes the fixed checkout output tree. Generated files can contain user
-work and are partly tracked: never clean them automatically. See
-[workflow output management](workflow.md#output-management).
+paths under `quadmath/output/` and updates the canonical glossary. The
+[cleanup script](../quadmath/scripts/clean_output.sh) deletes files from
+that fixed tree while preserving `README.md` and `AGENTS.md`, then removes
+empty directories below the output root. Generated files can contain user work
+and are partly tracked. See [workflow output management](workflow.md#output-management)
+before using the cleanup script.
 
 ## Focused operational reading
 

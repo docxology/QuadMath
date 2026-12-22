@@ -33,14 +33,16 @@ uv run --python 3.13 --group dev python docs/manuscript/port_from_source.py --fi
 uv run --python 3.13 --group dev python docs/development/check_links.py
 ```
 
-The current figure registry includes nineteen generators. The manifest contains
-deduplicated **emitted** paths relative to the configured output root, including
-the graphical abstract's PNG and SVG. It is not an inventory of every file
-ever written. Resolve manifest entries against that output root.
+The figure runner's `FIGURE_SCRIPTS` list defines which generators run.
+Its manifest contains deduplicated emitted paths relative to the configured
+output root. The porter uses its own required asset inventory to select
+which files are copied into `docs/figures/`.
 
-Porting updates tracked projection files: preserve unrelated local manuscript
-edits before using it. Generated default output must not be casually deleted or
-committed merely because it differs from a fresh isolated render.
+The output override isolates Python figure and data generation. The glossary
+command still updates the marked block in `docs/chapters/10_symbols_glossary.md`,
+and the porter still writes the tracked projection and selected figures.
+Use `generate_glossary.py --check` for a read-only glossary check. Preserve
+unrelated local edits and keep the generated default output intact.
 
 ## Keep mathematical captions aligned with actual simulations
 
@@ -60,9 +62,10 @@ committed merely because it differs from a fresh isolated render.
 The local shell pipeline regenerates figures/glossary, validates the canonical
 chapters and builds per-chapter plus combined PDFs through Pandoc/XeLaTeX.
 `--skip-figures` skips figure generation, not glossary or source validation.
-Python output helpers honor `QUADMATH_OUTPUT_DIR`; the shell's PDF/TeX
-publication directories remain fixed under the checkout's default output.
-Use a separate checkout for a fully isolated PDF build.
+Python output helpers honor `QUADMATH_OUTPUT_DIR`. The shell renderer keeps
+PDF and TeX output under `quadmath/output/` and writes its combined PDF as
+`quadmath/output/pdf/quadmath_review.pdf`. Use a separate checkout to
+isolate its glossary and output writes.
 
 The [Linux verification workflow](../.github/workflows/verify.yml) provisions
 the real font/TeX/Pandoc/video toolchain and exercises the manuscript build.
@@ -79,9 +82,11 @@ and [suite guide](https://github.com/docxology/symergetics/blob/main/docs/synerg
 
 Use Git, Python 3.13 for the QuadMath fixture, the pinned Template
 environment, Pandoc 3.14 and its compatible pandoc-crossref, XeLaTeX,
-BibTeX, and Poppler. This workflow renders the manuscript projection with
-its committed figures and a fresh geometry evidence record. The published
-archives and the independent local shell recipe retain their own provenance.
+BibTeX, and Poppler. This workflow stages the committed PNG figures in
+the disposable reader's `output/figures/` and writes a fresh geometry
+evidence record. The SVG companion remains in the tracked figure source
+tree. The porter includes both the PNG and SVG in its required assets.
+The published archives and local shell build retain their own provenance.
 
 Start from a clean QuadMath checkout. Run the equation linker on the matched
 Stage 03 PDF and HTML before Stage 04 records their fingerprints.
