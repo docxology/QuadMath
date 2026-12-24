@@ -62,9 +62,9 @@ def _embedding_rows(
 ) -> Tuple[Tuple[float, float, float, float], ...]:
     """Validate a 3x4 embedding and return its rows as tuples of Python floats.
 
-    Shared internal helper: :func:`quadray_to_xyz` delegates through it and
-    :func:`embedding_basis` reuses it for shape validation.  M=None means
-    :data:`quadray.DEFAULT_EMBEDDING`.
+    Used at the explicitly floating boundaries (:func:`embedding_basis` and
+    :func:`quadray_roundtrip`).  :func:`quadray_to_xyz` preserves exact
+    scalar entries instead; M=None means :data:`quadray.DEFAULT_EMBEDDING`.
 
     Parameters
     - M: 3x4 embedding matrix, or None for the default embedding.
@@ -137,7 +137,7 @@ def urner_embedding(scale: float = 1.0) -> np.ndarray:
 
 def quadray_to_xyz(
     q: Quadray, M: Optional[np.ndarray] = None
-) -> Tuple[float, float, float]:
+) -> Tuple[float | Fraction, float | Fraction, float | Fraction]:
     """Map a `Quadray` to Cartesian XYZ via a 3x4 embedding matrix (Fuller.4D -> Coxeter.4D slice).
 
     Thin wrapper delegating to :func:`quadray.to_xyz`: columns of `M`
@@ -145,18 +145,26 @@ def quadray_to_xyz(
     default embedding, so `quadray_to_xyz(q)` is identical to
     `quadray.to_xyz(q, quadray.DEFAULT_EMBEDDING)`.
 
+    Embedding entries are passed through unchanged, so integer and rational
+    matrices retain exact arithmetic exactly as in :func:`quadray.to_xyz`.
+
     Parameters
     - q: The input quadray coordinate with non-negative components.
     - M: 3x4 embedding matrix (e.g., from `urner_embedding`), or None for the
       default embedding.
 
     Returns
-    - Tuple[float, float, float]: (x, y, z) in R^3.
+    - Tuple[float | Fraction, float | Fraction, float | Fraction]: (x, y, z)
+      as exact values when the embedding and quadray are rational, otherwise
+      Python floats.
 
     Raises
     - ValueError: If M does not have shape (3, 4).
     """
-    return quadray.to_xyz(q, _embedding_rows(M))
+    if M is None:
+        return quadray.to_xyz(q, quadray.DEFAULT_EMBEDDING)
+    rows = tuple(tuple(row) for row in _validate_embedding(M))
+    return quadray.to_xyz(q, rows)
 
 
 def _det3(m: Sequence[Sequence[Fraction]]) -> Fraction:

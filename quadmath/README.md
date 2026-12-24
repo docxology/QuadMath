@@ -8,7 +8,7 @@ select examples, call package methods and orchestrate manuscript conversion.
 
 | Directory | Responsibility |
 |---|---|
-| `markdown/` | Canonical mathematical chapters, preamble and API-glossary source |
+| `../docs/chapters/` | Canonical mathematical chapters, preamble and API-glossary source |
 | `scripts/` | Figure/data recipes, glossary generation, Markdown validation and shell PDF tools |
 | `output/figures/`, `output/data/` | Default Python-generated artifacts and relative-path figure manifest |
 | `output/pdf/`, `output/tex/` | Fixed shell-renderer outputs |
@@ -74,7 +74,7 @@ override with this renderer can leave the manuscript using older checkout figure
 
 ## Manuscript Sections
 
-Canonical mathematics is maintained in `markdown/`, not repeated in this guide:
+Canonical mathematics is maintained in `../docs/chapters/`, not repeated in this guide:
 
 - [Methods and exact geometry](../docs/chapters/03_quadray_methods.md),
   [equations](../docs/chapters/08_equations_appendix.md), [specification](../docs/specification.md).

@@ -1,10 +1,40 @@
 from __future__ import annotations
 
+import ast
 import os
 
 import pytest
 
-from quadmath.tools.glossary_gen import build_api_index, generate_markdown_table, inject_between_markers
+from quadmath.tools.glossary_gen import (
+    _format_function_signature,
+    build_api_index,
+    generate_markdown_table,
+    inject_between_markers,
+)
+
+
+def _signature_of(source: str) -> str:
+    node = ast.parse(source).body[0]
+    assert isinstance(node, ast.FunctionDef)
+    return _format_function_signature(node)
+
+
+def test_format_function_signature_renders_positional_only_separator():
+    assert _signature_of("def atomic_savez(path, /, **arrays): pass") == "(path, /, **arrays)"
+
+
+def test_format_function_signature_renders_keyword_only_separator():
+    assert (
+        _signature_of("def time_callable(fn, *, trials=5, warmup=1): pass")
+        == "(fn, *, trials=, warmup=)"
+    )
+
+
+def test_format_function_signature_handles_posonly_vararg_and_kwonly():
+    assert (
+        _signature_of("def f(a, b=1, /, *args, c=2, **kwargs): pass")
+        == "(a, b, /, *args, c=, **kwargs)"
+    )
 
 
 def test_build_api_index_skips_underscore_prefixed_constants(tmp_path):

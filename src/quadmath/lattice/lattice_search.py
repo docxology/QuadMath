@@ -117,13 +117,15 @@ def _validate_radius(R: float) -> float:
 
     Raises
     - TypeError: If ``R`` is not a real number.
-    - ValueError: If ``R`` is negative or NaN.
+    - ValueError: If ``R`` is negative, NaN or infinite.
     """
     if isinstance(R, bool) or not isinstance(R, (int, float, np.floating, np.integer)):
         raise TypeError("radius must be a real number")
     r = float(R)
     if np.isnan(r):
         raise ValueError("radius must not be NaN")
+    if not np.isfinite(r):
+        raise ValueError(f"radius must be finite, got {r}")
     if r < 0.0:
         raise ValueError("radius must be non-negative")
     return r
@@ -168,7 +170,10 @@ def _max_shell_for(center_norm: float, R: float) -> int:
     Returns
     - int: Required deepest shell index (>= 0).
     """
-    bound = ((center_norm + R) ** 2 + _EPS) / 8.0
+    total = center_norm + R
+    bound = (total * total + _EPS) / 8.0
+    if not np.isfinite(bound) or bound >= MAX_SHELL:
+        return MAX_SHELL + 1
     return int(np.floor(bound)) + 1
 
 

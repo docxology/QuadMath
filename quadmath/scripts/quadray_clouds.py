@@ -22,7 +22,6 @@ def main() -> None:
     os.environ.setdefault("MPLBACKEND", "Agg")
     _ensure_src_on_path()
 
-    import matplotlib.pyplot as plt  # noqa: WPS433
     from quadmath.core.quadray import Quadray, to_xyz, DEFAULT_EMBEDDING  # noqa: WPS433
     from quadmath.paths import get_data_dir, get_figure_dir  # noqa: WPS433
     from quadmath.lattice.conversions import urner_embedding, quadray_to_xyz  # noqa: WPS433
@@ -48,32 +47,33 @@ def main() -> None:
     M = urner_embedding(scale=1.0)
     xyz3 = [quadray_to_xyz(q, M) for q in pts]
 
-    fig = plt.figure(figsize=(15, 4.5))
-    ax1 = fig.add_subplot(131, projection="3d")
-    ax2 = fig.add_subplot(132, projection="3d")
-    ax3 = fig.add_subplot(133, projection="3d")
-
-    xs, ys, zs = zip(*xyz1)
-    ax1.scatter(xs, ys, zs, s=10, c="tab:blue")
-    ax1.set_title("Default embedding")
-
-    xs, ys, zs = zip(*xyz2)
-    ax2.scatter(xs, ys, zs, s=10, c="tab:orange")
-    ax2.set_title("Scaled embedding (0.75x)")
-
-    xs, ys, zs = zip(*xyz3)
-    ax3.scatter(xs, ys, zs, s=10, c="tab:purple")
-    ax3.set_title("Urner embedding")
+    from quadmath.viz._common import figure_scope, save_figure  # noqa: WPS433
 
     figure_dir = get_figure_dir()
     data_dir = get_data_dir()
-    from quadmath.tools.atomic_write import atomic_savez  # noqa: WPS433
     outpath = os.path.join(figure_dir, "quadray_clouds.png")
-    # Avoid tight_layout on 3D subplots; set margins manually
-    fig.subplots_adjust(left=0.03, right=0.98, top=0.92, bottom=0.08, wspace=0.08)
-    fig.savefig(outpath, dpi=160)
+    with figure_scope(figsize=(15, 4.5)) as fig:
+        ax1 = fig.add_subplot(131, projection="3d")
+        ax2 = fig.add_subplot(132, projection="3d")
+        ax3 = fig.add_subplot(133, projection="3d")
+
+        xs, ys, zs = zip(*xyz1)
+        ax1.scatter(xs, ys, zs, s=10, c="tab:blue")
+        ax1.set_title("Default embedding")
+
+        xs, ys, zs = zip(*xyz2)
+        ax2.scatter(xs, ys, zs, s=10, c="tab:orange")
+        ax2.set_title("Scaled embedding (0.75x)")
+
+        xs, ys, zs = zip(*xyz3)
+        ax3.scatter(xs, ys, zs, s=10, c="tab:purple")
+        ax3.set_title("Urner embedding")
+
+        # Avoid tight_layout on 3D subplots; set margins manually
+        fig.subplots_adjust(left=0.03, right=0.98, top=0.92, bottom=0.08, wspace=0.08)
+        save_figure(fig, outpath, dpi=160)
     print(outpath)
-    plt.close(fig)
+    from quadmath.tools.atomic_write import atomic_savez  # noqa: WPS433
 
     # Save raw points and embeddings
     q_arr = np.array([q.as_tuple() for q in pts], dtype=int)

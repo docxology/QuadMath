@@ -29,7 +29,6 @@ def main() -> None:
     os.environ.setdefault("MPLBACKEND", "Agg")
     _ensure_src_on_path()
 
-    import matplotlib.pyplot as plt  # noqa: WPS433
     import numpy as np  # noqa: WPS433
     from mpl_toolkits.mplot3d import Axes3D  # noqa: F401,WPS433  (registers 3d projection)
 
@@ -62,37 +61,38 @@ def main() -> None:
     learned = np.array([field.predict(q) for q in sites], dtype=float)
     recon_mse = float(np.mean((learned - truth) ** 2))
 
-    fig = plt.figure(figsize=(15.0, 5.2))
-    panels = [
-        ("A — synthetic field", xyz, truth, "truth"),
-        ("B — noisy observations", xyz[mask], np.asarray(obs_values), "observed"),
-        ("C — learned field", xyz, learned, "learned"),
-    ]
-    for ax_i, (title, pts, vals, tag) in enumerate(panels, start=1):
-        ax = fig.add_subplot(1, 3, ax_i, projection="3d")
-        sc = ax.scatter(pts[:, 0], pts[:, 1], pts[:, 2], c=vals, cmap="viridis", s=26)
-        ax.set_title(title)
-        ax.set_xlabel("X")
-        ax.set_ylabel("Y")
-        ax.set_zlabel("Z")
-        try:
-            ax.set_box_aspect((1, 1, 1))  # type: ignore[attr-defined]
-        except Exception:
-            pass
-        if tag == "learned":
-            fig.colorbar(sc, ax=ax, shrink=0.75, label="field value")
-
-    fig.suptitle(
-        f"Static IVM field learning — ball radius {radius}, "
-        f"{len(obs_sites)}/{len(sites)} sites observed (seed 12)\n"
-        f"observation noise MSE {raw_mse:.4f}  ->  learned reconstruction MSE {recon_mse:.4f}",
-        fontsize=11,
-    )
-    fig.subplots_adjust(left=0.02, right=0.98, top=0.86, bottom=0.04, wspace=0.12)
+    from quadmath.viz._common import figure_scope, save_figure  # noqa: WPS433
 
     outpath = os.path.join(get_figure_dir(), "ivm_field_demo.png")
-    fig.savefig(outpath, dpi=220)
-    plt.close(fig)
+    with figure_scope(figsize=(15.0, 5.2)) as fig:
+        panels = [
+            ("A — synthetic field", xyz, truth, "truth"),
+            ("B — noisy observations", xyz[mask], np.asarray(obs_values), "observed"),
+            ("C — learned field", xyz, learned, "learned"),
+        ]
+        for ax_i, (title, pts, vals, tag) in enumerate(panels, start=1):
+            ax = fig.add_subplot(1, 3, ax_i, projection="3d")
+            sc = ax.scatter(pts[:, 0], pts[:, 1], pts[:, 2], c=vals, cmap="viridis", s=26)
+            ax.set_title(title)
+            ax.set_xlabel("X")
+            ax.set_ylabel("Y")
+            ax.set_zlabel("Z")
+            try:
+                ax.set_box_aspect((1, 1, 1))  # type: ignore[attr-defined]
+            except Exception:
+                pass
+            if tag == "learned":
+                fig.colorbar(sc, ax=ax, shrink=0.75, label="field value")
+
+        fig.suptitle(
+            f"Static IVM field learning — ball radius {radius}, "
+            f"{len(obs_sites)}/{len(sites)} sites observed (seed 12)\n"
+            f"observation noise MSE {raw_mse:.4f}  ->  learned reconstruction MSE {recon_mse:.4f}",
+            fontsize=11,
+        )
+        fig.subplots_adjust(left=0.02, right=0.98, top=0.86, bottom=0.04, wspace=0.12)
+
+        save_figure(fig, outpath, dpi=220)
     print(outpath)
 
 

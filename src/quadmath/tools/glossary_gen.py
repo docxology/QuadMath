@@ -31,15 +31,22 @@ def _first_line(doc: Optional[str]) -> str:
 
 def _format_function_signature(node: ast.FunctionDef) -> str:
     # Minimal signature (names only) to avoid heavy introspection
+    args = node.args
     params: List[str] = []
-    for arg in getattr(node.args, "args", []) or []:
+    posonlyargs = list(getattr(args, "posonlyargs", []) or [])
+    if posonlyargs:
+        params.extend(arg.arg for arg in posonlyargs)
+        params.append("/")
+    for arg in getattr(args, "args", []) or []:
         params.append(arg.arg)
-    if getattr(node.args, "vararg", None):
-        params.append(f"*{node.args.vararg.arg}")
-    for kw in getattr(node.args, "kwonlyargs", []) or []:
+    if getattr(args, "vararg", None):
+        params.append(f"*{args.vararg.arg}")
+    elif getattr(args, "kwonlyargs", None):
+        params.append("*")
+    for kw in getattr(args, "kwonlyargs", []) or []:
         params.append(f"{kw.arg}=")
-    if getattr(node.args, "kwarg", None):
-        params.append(f"**{node.args.kwarg.arg}")
+    if getattr(args, "kwarg", None):
+        params.append(f"**{args.kwarg.arg}")
     return f"({', '.join(params)})"
 
 
