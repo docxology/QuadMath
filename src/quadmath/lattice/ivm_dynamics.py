@@ -24,7 +24,6 @@ Only numpy (plus `quadmath.core.quadray`) is imported at module level; matplotli
 """
 from __future__ import annotations
 
-import os
 from dataclasses import dataclass, field
 from fractions import Fraction
 from numbers import Integral
@@ -613,7 +612,12 @@ def render_dynamics_demo(
     - str: path of the written figure.
     """
     from quadmath.paths import get_figure_dir
-    from quadmath.viz._common import figure_scope, set_axes_equal
+    from quadmath.viz._common import (
+        figure_scope,
+        resolve_output_path,
+        save_figure,
+        set_axes_equal,
+    )
 
     lattice = make_lattice(radius)
     heat = simulate(
@@ -684,11 +688,10 @@ def render_dynamics_demo(
         ax.set_title(f"majority field, t = {horizon}")
         fig.suptitle("IVM lattice dynamics: normalized heat, majority rounding, coupling learning")
         fig.tight_layout()
-        if output_path is None:
-            target = os.path.join(get_figure_dir(), "ivm_dynamics_demo.png")
-        else:
-            target = output_path
-        fig.savefig(target, dpi=150, bbox_inches="tight")
+        target = resolve_output_path(
+            output_path or "ivm_dynamics_demo.png", get_figure_dir
+        )
+        save_figure(fig, target, dpi=150, bbox_inches="tight")
         return target
 
 

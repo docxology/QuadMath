@@ -50,8 +50,9 @@ projective: `to_xyz(q) == to_xyz(q + t*(1, 1, 1, 1))` for every integer $t$, and
 normalization (see [Quadray Methods](03_quadray_methods.md)) simply selects the min-0 representative
 of that equivalence class. The forward map `quadray_to_xyz(q, M=None)` delegates to
 `quadray.to_xyz`; passing `M=None` selects `quadray.DEFAULT_EMBEDDING`, and an explicit `M` is
-shape-validated against the shared internal helper `_embedding_rows` (three rows
-of four entries are required, `ValueError` otherwise) before the product is taken.
+shape-validated by the shared internal helper `_validate_embedding` (three rows
+of four entries are required, `ValueError` otherwise); the validated scalar entries
+pass through `quadray.to_xyz` unchanged before the product is taken.
 Mixed integer, rational and floating entries retain their individual values;
 validation does not first coerce the whole matrix to a homogeneous floating dtype.
 
