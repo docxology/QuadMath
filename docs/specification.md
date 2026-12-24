@@ -24,7 +24,7 @@ Normative for these public surfaces:
 | --- | --- |
 | `src/quadmath/core/quadray.py` | `Quadray` (dataclass, `normalize`, `as_tuple`, `add`, `sub`), `to_xyz`, `DEFAULT_EMBEDDING`, `quadray_from_xyz`, `integer_tetra_volume`, `ace_tetravolume_5x5`, `magnitude`, `dot`, `distance`, `angle`, `centroid` |
 | `src/quadmath/lattice/conversions.py` | `urner_embedding`, `quadray_to_xyz`, `xyz_to_quadray_canonical`, `quadray_roundtrip`, `embedding_basis` |
-| `src/quadmath/lattice/ivm_field.py` | lattice predicates and enumeration only: `is_ivm_site`, `quadray_shell_norm`, `shell_sites`, `ball_sites`, `shell_cardinalities`, `IVM_NEIGHBOR_STEPS` |
+| `src/quadmath/lattice/ivm_field.py` | lattice predicates and enumeration only: `is_ivm_site`, `quadray_shell_norm`, `shell_sites`, `shell_ball_sites`, `shell_cardinalities`, `IVM_NEIGHBOR_STEPS` |
 | `src/quadmath/lattice/omni_numbering.py` | `NEIGHBOR_MOVES`, `MAX_SHELL`, `shell_count`, `cumulative_count`, `generate_shell`, `sites_through_shell`, `site_index`, `site_at_index` |
 | `src/quadmath/lattice/lattice_search.py` | `squared_distance`, `nearest`, `within_radius` |
 | `lean/` | the Lean 4 mirror of the same mathematics (status in §7.3) |
@@ -167,8 +167,10 @@ $M$ send the four quadray axes to the vertices of a regular tetrahedron in $\mat
 ### 3.2 Forward delegation and shape validation (S7)
 
 `conversions.quadray_to_xyz(q, M=None)` delegates to `quadray.to_xyz`:
-`quadray_to_xyz(q)` is *identical* to `quadray.to_xyz(q, quadray.DEFAULT_EMBEDDING)` (an
-explicit `M` is threaded through the shared internal helper `_embedding_rows`). An
+`quadray_to_xyz(q)` is *identical* to `quadray.to_xyz(q, quadray.DEFAULT_EMBEDDING)`
+(an explicit `M` is shape-checked by the shared internal helper `_validate_embedding`,
+then its scalar entries pass through `quadray.to_xyz` unchanged; no homogeneous float
+coercion occurs). An
 explicit embedding that is not of shape $(3,4)$ raises `ValueError`. Shape validation
 also applies directly to `quadray.to_xyz` and exact geometry methods. Mixed
 integer/rational/floating entries retain their scalar values rather than being
@@ -264,7 +266,7 @@ them in lexicographic $(a,b,c,d)$ order. The cardinality is the cuboctahedral nu
 
 $$\lvert \mathrm{shell}_k \rvert = 10\,k^{2} + 2 \quad (k \ge 1), \qquad \lvert \mathrm{shell}_0 \rvert = 1,$$
 
-i.e. $1, 12, 42, 92, 162$ for $k = 0..4$. `ivm_field.ball_sites(radius)` is the
+i.e. $1, 12, 42, 92, 162$ for $k = 0..4$. `ivm_field.shell_ball_sites(radius)` is the
 shell-ordered union (309 sites through shell 4); `ivm_field.shell_cardinalities(max_shell)`
 returns the per-shell counts. Worked order facts: `shell_sites(2)[:3]` =
 $(0,0,1,3), (0,0,2,2), (0,0,3,1)$.
@@ -555,7 +557,7 @@ function appears here).
 | S11 | Every shell-$g$ site ($g \ge 1$) satisfies $d^2(\mathbf{0}, s) \ge 8g$; tight at $g = 1, 2$ | `lattice_search.squared_distance`, `omni_numbering.sites_through_shell` | `test_shell_truncation_bound_8g` |
 | S12 | IVM site membership: normalized $\wedge$ sum $\equiv 0 \pmod 4$; a class property; void classes rejected | `ivm_field.is_ivm_site` | `test_ivm_membership_residue_classes` |
 | S13 | Shell norm $N(q) = \sum\lvert q_i - s/4 \rvert = 2k$ on shell-$k$ sites; class property; voids raise `ValueError` | `ivm_field.quadray_shell_norm` | `test_shell_norm_values_and_void_rejection` |
-| S14 | `shell_sites(k)` enumerates shell $k$ exactly (box $[0,2k]^4$, lexicographic) with cuboctahedral cardinalities $10k^2+2$ ($1,12,42,92,162$ for $k=0..4$); `ball_sites` is the shell-ordered union | `ivm_field.shell_sites`, `ivm_field.shell_cardinalities`, `ivm_field.ball_sites` | `test_shell_enumeration_cuboctahedral_cardinalities` |
+| S14 | `shell_sites(k)` enumerates shell $k$ exactly (box $[0,2k]^4$, lexicographic) with cuboctahedral cardinalities $10k^2+2$ ($1,12,42,92,162$ for $k=0..4$); `shell_ball_sites` is the shell-ordered union | `ivm_field.shell_sites`, `ivm_field.shell_cardinalities`, `ivm_field.shell_ball_sites` | `test_shell_enumeration_cuboctahedral_cardinalities` |
 | S15 | The neighbor moves are exactly the 12 normalized permutations of $(2,1,1,0)$ = shell 1; images are the $(\pm2,\pm2,0)$ cuboctahedron vertices, each at $d^2 = 8$ | `ivm_field.IVM_NEIGHBOR_STEPS` | `test_twelve_neighbor_moves_cuboctahedron` |
 | S16 | `shell_count(k)` $= 10k^2+2$ ($1$ for $k=0$) and `cumulative_count(k)` $= 1 + 2k + 10k(k+1)(2k+1)/6$ match the partial sums through shell 6 | `omni_numbering.shell_count`, `omni_numbering.cumulative_count` | `test_shell_count_and_cumulative_closed_form` |
 | S17 | `sites_through_shell` is shell-major lexicographic (center first); `site_index`/`site_at_index` are mutual inverses; non-sites map to $-1$; `MAX_SHELL = 32` | `omni_numbering.sites_through_shell`, `omni_numbering.site_index`, `omni_numbering.site_at_index` | `test_omni_numbering_bidirectional_bijection` |

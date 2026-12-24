@@ -234,7 +234,7 @@ The table below enumerates public symbols from `src/` modules.
 | `quadmath.lattice.ivm_dynamics` | `majority_step` | function | `(u, lattice, alpha)` | One rounded-averaging ("majority") step on integer states. |
 | `quadmath.lattice.ivm_dynamics` | `make_lattice` | function | `(radius)` | Build the finite IVM lattice ball of the given radius. |
 | `quadmath.lattice.ivm_dynamics` | `neighbor_shifts` | function | `()` | Return the 12 canonical IVM neighbor shifts as quadray deltas. |
-| `quadmath.lattice.ivm_dynamics` | `render_dynamics_demo` | function | `(output_path, radius=, seed=, alpha=, horizon=, fit_alpha=, grid_count=, refine_rounds=)` | Render the multi-snapshot IVM dynamics demo figure; return its path. |
+| `quadmath.lattice.ivm_dynamics` | `render_dynamics_demo` | function | `(output_path, *, radius=, seed=, alpha=, horizon=, fit_alpha=, grid_count=, refine_rounds=)` | Render the multi-snapshot IVM dynamics demo figure; return its path. |
 | `quadmath.lattice.ivm_dynamics` | `simulate` | function | `(T, params, lattice, u0)` | Simulate T updates; deterministic given `params` (fixed seed). |
 | `quadmath.lattice.ivm_dynamics` | `site_radius_sq` | function | `(q)` | Integer squared IVM radius of a quadray site (squared embedding norm). |
 | `quadmath.lattice.ivm_dynamics` | `step` | function | `(u, lattice, params)` | Apply one update of the dynamics in `params` to the field. |
@@ -265,16 +265,16 @@ The table below enumerates public symbols from `src/` modules.
 | `quadmath.learn.learning_eval` | `LearningCurveResult` | class |  | Data-coverage curve for the IVM field learner. |
 | `quadmath.learn.learning_eval` | `RidgeSiteFit` | class |  | Closed-form ridge fit of a single linear site model. |
 | `quadmath.learn.learning_eval` | `TrajectorySplitResult` | class |  | Outcome of a temporal train/test evaluation of dynamics identification. |
-| `quadmath.learn.learning_eval` | `cross_validate_field` | function | `(field_values, sites, k, lam_grid, seed, radius=, kernel_width=)` | Cross-validate the Laplacian-regularized field learner over k folds. |
+| `quadmath.learn.learning_eval` | `cross_validate_field` | function | `(field_values, sites, k, lam_grid, seed, *, radius=, kernel_width=)` | Cross-validate the Laplacian-regularized field learner over k folds. |
 | `quadmath.learn.learning_eval` | `enclosing_radius` | function | `(sites)` | Return the smallest IVM ball radius containing every given site. |
 | `quadmath.learn.learning_eval` | `kfold_site_splits` | function | `(observed_sites, k, seed)` | Partition observed lattice sites into ``k`` seeded folds. |
-| `quadmath.learn.learning_eval` | `learning_curve` | function | `(values, sites, train_fracs, seed, radius=, lam=, kernel_width=)` | Trace held-out MSE as a function of the fraction of observed sites. |
+| `quadmath.learn.learning_eval` | `learning_curve` | function | `(values, sites, train_fracs, seed, *, radius=, lam=, kernel_width=)` | Trace held-out MSE as a function of the fraction of observed sites. |
 | `quadmath.learn.learning_eval` | `ridge_site_fit` | function | `(features, values, lam)` | Fit a closed-form ridge regression with intercept on tabular rows. |
 | `quadmath.learn.learning_eval` | `three_way_split` | function | `(n, train_frac, val_frac, seed)` | Split ``range(n)`` into seeded, disjoint train/val/test index lists. |
-| `quadmath.learn.learning_eval` | `trajectory_train_test` | function | `(observed, split_frac, lattice, kind=, grid=, refine_rounds=)` | Identify dynamics parameters on a training prefix, score the held-out suffix. |
+| `quadmath.learn.learning_eval` | `trajectory_train_test` | function | `(observed, split_frac, lattice, *, kind=, grid=, refine_rounds=)` | Identify dynamics parameters on a training prefix, score the held-out suffix. |
 | `quadmath.optimize.discrete_variational` | `DiscretePath` | class |  | Optimization trajectory on the integer quadray lattice. |
 | `quadmath.optimize.discrete_variational` | `apply_move` | function | `(q, delta)` | Apply a lattice move and normalize to the canonical representative. |
-| `quadmath.optimize.discrete_variational` | `discrete_ivm_descent` | function | `(objective, start, moves=, max_iter=, on_step=)` | Greedy discrete descent over the quadray integer lattice. |
+| `quadmath.optimize.discrete_variational` | `discrete_ivm_descent` | function | `(objective, start, *, moves=, max_iter=, on_step=)` | Greedy discrete descent over the quadray integer lattice. |
 | `quadmath.optimize.discrete_variational` | `neighbor_moves_ivm` | function | `()` | Return the 12 canonical IVM neighbor moves as Quadray deltas. |
 | `quadmath.optimize.nelder_mead_quadray` | `SimplexState` | class |  |  |
 | `quadmath.optimize.nelder_mead_quadray` | `centroid_excluding` | function | `(vertices, exclude_idx)` | Integer centroid of three vertices, excluding the specified index. |
@@ -304,22 +304,22 @@ The table below enumerates public symbols from `src/` modules.
 | `quadmath.stats.benchmarks` | `bench_shell_enumeration` | function | `(k_max, trials)` | Benchmark shell enumeration through shell ``k_max``. |
 | `quadmath.stats.benchmarks` | `run_all` | function | `()` | Run every benchmark with the module-level :data:`BENCH_DEFAULTS`. |
 | `quadmath.stats.benchmarks` | `summary_table` | function | `(rows)` | Render aligned fixed-width ASCII rows as a table. |
-| `quadmath.stats.benchmarks` | `time_callable` | function | `(fn, trials=, warmup=)` | Time ``fn`` with ``time.perf_counter`` and return per-trial wall seconds. |
+| `quadmath.stats.benchmarks` | `time_callable` | function | `(fn, *, trials=, warmup=)` | Time ``fn`` with ``time.perf_counter`` and return per-trial wall seconds. |
 | `quadmath.stats.statistics` | `benjamini_hochberg` | function | `(pvals)` | Benjamini-Hochberg FDR-adjusted p-values (step-up procedure). |
-| `quadmath.stats.statistics` | `bootstrap_ci` | function | `(x, stat, iters=, seed=, alpha=)` | Percentile bootstrap confidence interval for ``stat`` on ``x``. |
+| `quadmath.stats.statistics` | `bootstrap_ci` | function | `(x, stat, *, iters=, seed=, alpha=)` | Percentile bootstrap confidence interval for ``stat`` on ``x``. |
 | `quadmath.stats.statistics` | `cohens_d` | function | `(a, b)` | Pooled-standard-deviation Cohen's d between two samples. |
 | `quadmath.stats.statistics` | `jackknife_ci` | function | `(x, stat, alpha)` | Leave-one-out jackknife interval and bias estimate for ``stat``. |
 | `quadmath.stats.statistics` | `p_adjust_bonferroni` | function | `(pvals)` | Bonferroni-adjusted p-values, elementwise ``min(1, p * m)``. |
-| `quadmath.stats.statistics` | `permutation_test` | function | `(a, b, iters=, seed=, alternative=)` | Pooled permutation test on the difference of sample means. |
+| `quadmath.stats.statistics` | `permutation_test` | function | `(a, b, *, iters=, seed=, alternative=)` | Pooled permutation test on the difference of sample means. |
 | `quadmath.stats.statistics` | `rotation_stats` | function | `(angles)` | Circular statistics for angles given in radians. |
 | `quadmath.stats.statistics` | `sample_mean` | function | `(x)` | Mean of a nonempty finite 1-D sample without overflowing its sum. |
 | `quadmath.stats.statistics` | `scaling_fit` | function | `(sizes, times)` | Return ``(slope, intercept, r2)`` for a power-law log-space OLS fit. |
 | `quadmath.stats.statistics` | `scaling_predict` | function | `(sizes, times, query_sizes)` | Predict positive runtimes from the same anchored fit as ``scaling_fit``. |
 | `quadmath.stats.statistics` | `summarize` | function | `(x)` | Descriptive summary of a sample. |
 | `quadmath.stats.statistics` | `welch_t_test` | function | `(a, b, alternative)` | Welch's unequal-variance two-sample t test. |
-| `quadmath.tools.atomic_write` | `atomic_open` | function | `(path, newline=)` | Yield a text handle whose contents replace ``path`` only if the block succeeds. |
-| `quadmath.tools.atomic_write` | `atomic_savez` | function | `(**arrays)` | Write ``arrays`` as an ``.npz`` archive at ``path`` atomically and byte-reproducibly. |
-| `quadmath.tools.atomic_write` | `atomic_write_text` | function | `(path, text, newline=)` | Write ``text`` to ``path`` atomically (see :func:`atomic_open`). |
+| `quadmath.tools.atomic_write` | `atomic_open` | function | `(path, *, newline=)` | Yield a text handle whose contents replace ``path`` only if the block succeeds. |
+| `quadmath.tools.atomic_write` | `atomic_savez` | function | `(path, /, **arrays)` | Write ``arrays`` as an ``.npz`` archive at ``path`` atomically and byte-reproducibly. |
+| `quadmath.tools.atomic_write` | `atomic_write_text` | function | `(path, text, *, newline=)` | Write ``text`` to ``path`` atomically (see :func:`atomic_open`). |
 | `quadmath.tools.glossary_gen` | `ApiEntry` | class |  |  |
 | `quadmath.tools.glossary_gen` | `build_api_index` | function | `(src_dir)` |  |
 | `quadmath.tools.glossary_gen` | `generate_markdown_table` | function | `(entries)` |  |
@@ -358,19 +358,19 @@ The table below enumerates public symbols from `src/` modules.
 | `quadmath.viz.plots` | `plot_slerp_path` | function | `(q0, q1, n_frames, site, save, out_path)` | Trace the 3D path of a fixed lattice site under shortest-arc slerp. |
 | `quadmath.viz.vis_lattice` | `DEFAULT_PLANE` | constant |  |  |
 | `quadmath.viz.vis_lattice` | `GALLERY_FILES` | constant |  |  |
-| `quadmath.viz.vis_lattice` | `boundary_comparison` | function | `(axs, hard, soft, boundary_sites, boundary_values, plane=)` | Compare hard Dirichlet extension and soft learning on four caller axes. |
+| `quadmath.viz.vis_lattice` | `boundary_comparison` | function | `(axs, hard, soft, boundary_sites, boundary_values, *, plane=)` | Compare hard Dirichlet extension and soft learning on four caller axes. |
 | `quadmath.viz.vis_lattice` | `dynamics_comparison` | function | `(axs, conservative, normalized)` | Show finite-boundary operators and their measured invariants on six axes. |
-| `quadmath.viz.vis_lattice` | `dynamics_strip` | function | `(axs, trajectory, t_indices, embedding=, cmap=, titles=, norm=)` | Render evolution snapshots of a trajectory as a strip of 3D panels. |
-| `quadmath.viz.vis_lattice` | `field_slice` | function | `(ax, field, sites, plane, q0=, cmap=, title=, colorbar=, norm=)` | Heatmap of a scalar IVM field restricted to a lattice plane. |
+| `quadmath.viz.vis_lattice` | `dynamics_strip` | function | `(axs, trajectory, t_indices, *, embedding=, cmap=, titles=, norm=)` | Render evolution snapshots of a trajectory as a strip of 3D panels. |
+| `quadmath.viz.vis_lattice` | `field_slice` | function | `(ax, field, sites, plane, *, q0=, cmap=, title=, colorbar=, norm=)` | Heatmap of a scalar IVM field restricted to a lattice plane. |
 | `quadmath.viz.vis_lattice` | `gallery` | function | `(paths_out_dir, seed)` | Compose the three lattice-gallery figures deterministically. |
-| `quadmath.viz.vis_lattice` | `shell_scatter` | function | `(ax, sites, k, embedding=, color=, size=, axis_hints=, title=)` | Scatter one IVM frequency shell in 3D with tetrahedral axis hints. |
+| `quadmath.viz.vis_lattice` | `shell_scatter` | function | `(ax, sites, k, *, embedding=, color=, size=, axis_hints=, title=)` | Scatter one IVM frequency shell in 3D with tetrahedral axis hints. |
 | `quadmath.viz.vis_polyhedra` | `render_polyhedra_constructions` | function | `(out_path)` | Save measured, equal-scale solid panels and their high-resolution copy. |
 | `quadmath.viz.vis_stats` | `GALLERY_FILES` | constant |  |  |
 | `quadmath.viz.vis_stats` | `gallery` | function | `(paths_out_dir, seed)` | Compose the four statistics-gallery figures deterministically. |
-| `quadmath.viz.vis_stats` | `plot_ci_bars` | function | `(labels, means, lows, highs, ax, title=)` | Render finite interval endpoints independently of their point estimates. |
-| `quadmath.viz.vis_stats` | `plot_ecdf` | function | `(values, ax, title=)` | Render a right-continuous ECDF over the observed sample range. |
-| `quadmath.viz.vis_stats` | `plot_latency_hist` | function | `(times, ax, bins=, title=)` | Histogram of a latency sample with a dashed vertical mean line. |
-| `quadmath.viz.vis_stats` | `plot_scaling_loglog` | function | `(sizes, times, ax, title=)` | Log-log scatter of times versus sizes with the fitted power law. |
+| `quadmath.viz.vis_stats` | `plot_ci_bars` | function | `(labels, means, lows, highs, ax, *, title=)` | Render finite interval endpoints independently of their point estimates. |
+| `quadmath.viz.vis_stats` | `plot_ecdf` | function | `(values, ax, *, title=)` | Render a right-continuous ECDF over the observed sample range. |
+| `quadmath.viz.vis_stats` | `plot_latency_hist` | function | `(times, ax, *, bins=, title=)` | Histogram of a latency sample with a dashed vertical mean line. |
+| `quadmath.viz.vis_stats` | `plot_scaling_loglog` | function | `(sizes, times, ax, *, title=)` | Log-log scatter of times versus sizes with the fitted power law. |
 | `quadmath.viz.visualize` | `animate_discrete_path` | function | `(path, embedding, save, out_path)` | Animate a point moving along a discrete quadray path. |
 | `quadmath.viz.visualize` | `animate_simplex` | function | `(vertices_list, embedding, save, out_path)` | Animate simplex evolution across iterations. |
 | `quadmath.viz.visualize` | `plot_ivm_neighbors` | function | `(embedding, save, out_path)` | Scatter the 12 IVM neighbor points in 3D. |

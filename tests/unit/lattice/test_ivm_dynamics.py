@@ -465,6 +465,27 @@ def test_dynamics_renderer_releases_figure_when_output_root_is_a_file(tmp_path, 
     assert plt.get_fignums() == before
 
 
+def test_dynamics_renderer_failed_save_leaves_existing_target_intact(tmp_path, monkeypatch):
+    import matplotlib.pyplot as plt
+    from matplotlib.figure import Figure
+
+    target = tmp_path / "dynamics.png"
+    target.write_bytes(b"original")
+
+    def partial_then_fail(self, fname, *args, **kwargs):
+        with open(fname, "wb") as fh:
+            fh.write(b"partial")
+        raise RuntimeError("save failed")
+
+    monkeypatch.setattr(Figure, "savefig", partial_then_fail)
+    before = plt.get_fignums()
+    with pytest.raises(RuntimeError, match="save failed"):
+        render_dynamics_demo(str(target), horizon=1, grid_count=2, refine_rounds=0)
+    assert plt.get_fignums() == before
+    assert target.read_bytes() == b"original"
+    assert sorted(os.listdir(tmp_path)) == ["dynamics.png"]
+
+
 def test_ball_sites_exclude_tetrahedral_and_octahedral_voids():
     for radius in (2, 3):
         assert all(sum(q.as_tuple()) % 4 == 0 for q in ball_sites(radius))
