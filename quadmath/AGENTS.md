@@ -1,11 +1,11 @@
 # Manuscript Tool Agent Guide: Canonical Sources and Safe Outputs
 
 Read [root guidance](../AGENTS.md), [build operations](README.md), and scoped
-instructions before editing `markdown/` or `scripts/`.
+instructions before editing `docs/chapters/` or `scripts/`.
 
 ## Directory Roles
 
-- `markdown/`: canonical chapters, preserved equation/code anchors and preamble.
+- `docs/chapters/`: canonical chapters, preserved equation/code anchors and preamble.
   Only the marked API-glossary block is generated from Python.
 - `scripts/`: thin numerical/render orchestration and checkout build tools.
 - `output/`: generated and partly tracked artifacts that may contain user work.

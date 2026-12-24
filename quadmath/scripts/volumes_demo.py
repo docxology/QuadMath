@@ -60,27 +60,34 @@ def main() -> None:
         "legend.framealpha": 0.9,
     })
 
-    fig, ax = plt.subplots(figsize=(7.5, 5.0))
-    ax.plot(scales, v_xyz_list, label=r"$V_{xyz}$ (Euclidean)", marker="o")
-    ax.plot(scales, v_ivm_list, label=r"$V_{ivm}=S3\cdot V_{xyz}$", marker="s")
-    ax.set_xlabel(r"Edge scale $s$")
-    ax.set_ylabel(r"Volume")
-    ax.set_title("Tetra volume vs edge scale")
-    ax.set_xlim(0.0, 5.0)
-    ax.set_xticks(np.arange(0.0, 5.0 + 1e-9, 1.0))
-    ax.grid(True, which="both", linewidth=0.6, alpha=0.5)
-    ax.legend(loc="upper left")
-    # Add small S3 reference consistent with glossary
-    ax.text(0.02, 0.98, r"$S3=\sqrt{9/8}$", transform=ax.transAxes, va="top", ha="left")
+    from quadmath.viz._common import figure_scope, save_figure  # noqa: WPS433
+
     figure_dir = get_figure_dir()
     data_dir = get_data_dir()
     from quadmath.tools.atomic_write import atomic_savez  # noqa: WPS433
     outpath = os.path.join(figure_dir, "volumes_scale_plot.png")
-    fig.tight_layout()
-    fig.savefig(outpath, dpi=160, bbox_inches="tight")
-    # Also save as vector graphics for print-quality
-    with plt.rc_context({"svg.hashsalt": "quadmath-volumes-scale"}):
-        fig.savefig(os.path.join(figure_dir, "volumes_scale_plot.svg"), metadata={"Date": None})
+    with figure_scope(figsize=(7.5, 5.0)) as fig:
+        ax = fig.add_subplot(111)
+        ax.plot(scales, v_xyz_list, label=r"$V_{xyz}$ (Euclidean)", marker="o")
+        ax.plot(scales, v_ivm_list, label=r"$V_{ivm}=S3\cdot V_{xyz}$", marker="s")
+        ax.set_xlabel(r"Edge scale $s$")
+        ax.set_ylabel(r"Volume")
+        ax.set_title("Tetra volume vs edge scale")
+        ax.set_xlim(0.0, 5.0)
+        ax.set_xticks(np.arange(0.0, 5.0 + 1e-9, 1.0))
+        ax.grid(True, which="both", linewidth=0.6, alpha=0.5)
+        ax.legend(loc="upper left")
+        # Add small S3 reference consistent with glossary
+        ax.text(0.02, 0.98, r"$S3=\sqrt{9/8}$", transform=ax.transAxes, va="top", ha="left")
+        fig.tight_layout()
+        save_figure(fig, outpath, dpi=160, bbox_inches="tight")
+        # Also save as vector graphics for print-quality
+        with plt.rc_context({"svg.hashsalt": "quadmath-volumes-scale"}):
+            save_figure(
+                fig,
+                os.path.join(figure_dir, "volumes_scale_plot.svg"),
+                metadata={"Date": None},
+            )
     print(outpath)
 
     # Save raw data alongside the figure for reproducibility

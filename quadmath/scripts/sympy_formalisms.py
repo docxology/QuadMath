@@ -70,7 +70,6 @@ def compare_ace_vs_cm_examples() -> str:
     """
     from sympy import Matrix, simplify, N, Rational
     import csv
-    import matplotlib.pyplot as plt
 
     _ensure_src_on_path()
     from quadmath.paths import get_data_dir, get_figure_dir
@@ -153,7 +152,8 @@ def compare_ace_vs_cm_examples() -> str:
         writer.writerows(rows)
 
     # Plot comparison (improved styling)
-    fig, ax = plt.subplots(figsize=(10, 5))
+    from quadmath.viz._common import figure_scope, save_figure  # noqa: WPS433
+
     x = list(range(1, len(ace_vals) + 1))
     bar_width = 0.35
     color_ace = "#377eb8"  # blue
@@ -168,36 +168,38 @@ def compare_ace_vs_cm_examples() -> str:
         "Large Mixed"
     ]
 
-    ax.bar([i - bar_width / 2 for i in x], ace_vals, width=bar_width, label="Ace 5×5 (IVM)", color=color_ace)
-    ax.bar([i + bar_width / 2 for i in x], cm_vals, width=bar_width, label="CM + S3 (IVM)", color=color_cm)
+    with figure_scope(figsize=(10, 5)) as fig:
+        ax = fig.add_subplot(111)
+        ax.bar([i - bar_width / 2 for i in x], ace_vals, width=bar_width, label="Ace 5×5 (IVM)", color=color_ace)
+        ax.bar([i + bar_width / 2 for i in x], cm_vals, width=bar_width, label="CM + S3 (IVM)", color=color_cm)
 
-    ax.set_xlabel("Test Cases (Integer Quadray Coordinates)")
-    ax.set_xticks(x)
-    ax.set_xticklabels(example_labels, rotation=0, ha='center')
-    ax.set_ylabel("Tetravolume (IVM units)")
-    ax.set_title("Validation: Bridging vs Native Tetravolume Formulations", fontsize=14, fontweight='bold')
-    ax.legend(frameon=False)
-    ax.grid(axis="y", alpha=0.35, linewidth=0.6)
+        ax.set_xlabel("Test Cases (Integer Quadray Coordinates)")
+        ax.set_xticks(x)
+        ax.set_xticklabels(example_labels, rotation=0, ha='center')
+        ax.set_ylabel("Tetravolume (IVM units)")
+        ax.set_title("Validation: Bridging vs Native Tetravolume Formulations", fontsize=14, fontweight='bold')
+        ax.legend(frameon=False)
+        ax.grid(axis="y", alpha=0.35, linewidth=0.6)
 
-    # Annotate bar heights for readability
-    for container in ax.containers:
-        for bar in container:
-            height = bar.get_height()
-            ax.annotate(f"{height:.3g}",
-                        (bar.get_x() + bar.get_width() / 2.0, height),
-                        ha="center", va="bottom", fontsize=9, xytext=(0, 2), textcoords="offset points")
+        # Annotate bar heights for readability
+        for container in ax.containers:
+            for bar in container:
+                height = bar.get_height()
+                ax.annotate(f"{height:.3g}",
+                            (bar.get_x() + bar.get_width() / 2.0, height),
+                            ha="center", va="bottom", fontsize=9, xytext=(0, 2), textcoords="offset points")
 
-    # Footnote explaining equivalence and data artifact
-    ax.text(0.01, -0.22,
-            "Test cases: Unit tetra (V=1), 2× edge scaling (V=8), mixed coordinates, centered (V=2), large mixed.\n"
-            "Both methods agree exactly (symbolic identity), validating the S3 conversion factor. Data: quadmath/output/data/bridging_vs_native.csv",
-            transform=ax.transAxes, ha="left", va="top", fontsize=9)
-    top = max(max(ace_vals, default=0.0), max(cm_vals, default=0.0))
-    ax.set_ylim(0.0, top * 1.12 if top > 0 else 1.0)
+        # Footnote explaining equivalence and data artifact
+        ax.text(0.01, -0.22,
+                "Test cases: Unit tetra (V=1), 2× edge scaling (V=8), mixed coordinates, centered (V=2), large mixed.\n"
+                "Both methods agree exactly (symbolic identity), validating the S3 conversion factor. Data: quadmath/output/data/bridging_vs_native.csv",
+                transform=ax.transAxes, ha="left", va="top", fontsize=9)
+        top = max(max(ace_vals, default=0.0), max(cm_vals, default=0.0))
+        ax.set_ylim(0.0, top * 1.12 if top > 0 else 1.0)
 
-    fig.subplots_adjust(left=0.1, right=0.98, top=0.9, bottom=0.35)
-    figure_path = os.path.join(figure_dir, "bridging_vs_native.png")
-    fig.savefig(figure_path, dpi=220)
+        fig.subplots_adjust(left=0.1, right=0.98, top=0.9, bottom=0.35)
+        figure_path = os.path.join(figure_dir, "bridging_vs_native.png")
+        save_figure(fig, figure_path, dpi=220)
     print(figure_path)
     return csv_path
 

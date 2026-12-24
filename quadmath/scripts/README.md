@@ -70,7 +70,10 @@ All commands run from the repository root.
   symbolics text), and `information_demo.py` (CSV and `np.savetxt` output).
   `.npz` outputs use `atomic_savez`, which also pins ZIP timestamps so a
   regenerated archive is byte-identical. The glossary markdown uses
-  `atomic_write_text`.
+  `atomic_write_text`. Figure outputs (PNG/SVG) use
+  `quadmath.viz._common.save_figure` inside `figure_scope`, so a failed save
+  leaves the previous image intact and the figure is closed on both success
+  and error.
 
 ## Script Development
 

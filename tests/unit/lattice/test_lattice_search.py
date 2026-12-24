@@ -195,6 +195,17 @@ def test_within_radius_caps_enumeration_depth():
         within_radius((2, 2, 0, 0), 50.0)
 
 
+@pytest.mark.parametrize("radius", [float("inf"), -float("inf")])
+def test_within_radius_rejects_infinite_radius(radius):
+    with pytest.raises(ValueError, match="finite"):
+        within_radius((0, 0, 0, 0), radius)
+
+
+def test_within_radius_rejects_overflowing_finite_radius():
+    with pytest.raises(ValueError, match="MAX_SHELL"):
+        within_radius((0, 0, 0, 0), 1e300)
+
+
 
 
 # --------------- nearest ---------------
@@ -274,6 +285,17 @@ def test_nearest_rejects_bad_k():
 def test_nearest_caps_enumeration_depth():
     with pytest.raises(ValueError, match="MAX_SHELL"):
         nearest((3, 3, 0, 0), 40.0, k=1)
+
+
+@pytest.mark.parametrize("radius", [float("inf"), -float("inf")])
+def test_nearest_rejects_infinite_radius(radius):
+    with pytest.raises(ValueError, match="finite"):
+        nearest((0, 0, 0, 0), radius, k=1)
+
+
+def test_nearest_rejects_overflowing_finite_radius():
+    with pytest.raises(ValueError, match="MAX_SHELL"):
+        nearest((0, 0, 0, 0), 1e300, k=1)
 
 
 # --------------- cross-function consistency ---------------

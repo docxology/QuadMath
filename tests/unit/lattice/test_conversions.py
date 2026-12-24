@@ -27,6 +27,28 @@ def test_quadray_to_xyz_known_image():
     assert (x, y, z) == (0.0, 2.0, 2.0)
 
 
+def test_quadray_to_xyz_preserves_exact_integer_embedding():
+    q = Quadray(1, 0, 0, 0)
+    M = (
+        (9007199254740993, 0, 0, -9007199254740993),
+        (0, 1, 0, -1),
+        (0, 0, 1, -1),
+    )
+    assert quadray_to_xyz(q, M) == to_xyz(q, M)
+    assert quadray_to_xyz(q, M) == (9007199254740993, 0, 0)
+
+
+def test_quadray_to_xyz_preserves_exact_rational_embedding():
+    q = Quadray(1, 0, 0, 0)
+    M = (
+        (Fraction(1, 3), Fraction(1, 3), Fraction(1, 3), Fraction(-1)),
+        (0, 1, 0, -1),
+        (0, 0, 1, -1),
+    )
+    assert quadray_to_xyz(q, M) == to_xyz(q, M)
+    assert quadray_to_xyz(q, M) == (Fraction(1, 3), 0, 0)
+
+
 def test_quadray_to_xyz_default_and_scaled_coordinate_units():
     q = Quadray(3, 1, 0, 2)
     assert quadray_to_xyz(q) == (4.0, 2.0, 0.0)
