@@ -1,5 +1,7 @@
 # Changelog
 
+## [Unreleased]
+
 ## 0.7.0 — 2026-11-09
 
 ### Statistical geometry, stable fitting and honest examples

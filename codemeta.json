@@ -1,0 +1,17 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "QuadMath",
+  "description": "QuadMath combines an importable Python library, canonical mathematical chapters, Lean models and source-checkout tools for figures and PDFs. Physical quadrays are common-offset equivalence classes of four coordinates with rank-three geometry, not four independent Euclidean axes.",
+  "version": "0.7.0",
+  "license": "https://spdx.org/licenses/Apache-2.0",
+  "codeRepository": "https://github.com/docxology/QuadMath",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Daniel Ari",
+      "familyName": "Friedman"
+    }
+  ],
+  "dateCreated": "2026-12-26"
+}

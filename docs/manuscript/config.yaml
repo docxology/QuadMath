@@ -58,3 +58,24 @@ testing:
 # layout (see MANUSCRIPT_STATUS.md). The local render path remains
 # quadmath/scripts/render_pdf.sh; stage_03_render (infrastructure.rendering)
 # is the target pipeline for this tree.
+
+files:
+  - "00_abstract.md"
+  - "01_introduction.md"
+  - "02_4d_namespaces.md"
+  - "03_quadray_methods.md"
+  - "04_optimization_in_4d.md"
+  - "05_extensions.md"
+  - "06_discussion.md"
+  - "08_equations_appendix.md"
+  - "09_free_energy_active_inference.md"
+  - "11_ivm_field_learning.md"
+  - "12_ivm_dynamics.md"
+  - "13_lattice_tooling.md"
+  - "14_conversions_spec.md"
+  - "15_learning_evaluation.md"
+  - "16_lattice_gallery.md"
+  - "17_benchmarks_statistics.md"
+  - "18_stats_gallery.md"
+  - "98_symbols_glossary.md"
+  - "99_resources.md"

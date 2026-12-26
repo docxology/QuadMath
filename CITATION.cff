@@ -9,3 +9,4 @@ authors:
 repository-code: "https://github.com/docxology/QuadMath"
 abstract: "Quadray mathematics in Python: rank-three embeddings, exact rational volumes, lattice dynamics, optimization and reproducible scientific figures. Part of the Synergetics suite with symergetics and QuadCraft."
 license: Apache-2.0
+version: 0.7.0
