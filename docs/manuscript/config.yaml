@@ -3,8 +3,8 @@ manuscript_dir: docs/manuscript
 paper:
   title: "QuadMath: Analytical Review of Quadray Coordinates (4D)"
   subtitle: "Integer volume quantization, optimization on tetrahedral lattices, and information geometry"
-  version: "1.0.0"
-  date: "2025-08-16" # published v1 PDF: QuadMath_v1_DAF_08-16-2025
+  version: "0.7.0"
+  date: "2026-11-09" # current source release date (CHANGELOG 0.7.0); not the archived v1 PDF
 
 authors:
   - name: "Daniel Ari Friedman"
@@ -14,9 +14,15 @@ authors:
     corresponding: true
 
 publication:
-  doi: "10.5281/zenodo.16887800" # DOI of the archived v1 manuscript PDF
   github_repository: "docxology/QuadMath"
   repository_url: "https://github.com/docxology/QuadMath"
+  release_status: "unreleased"
+  archived_v1:
+    version: "1.0.0"
+    date: "2025-08-16" # published v1 PDF: QuadMath_v1_DAF_08-16-2025
+    doi: "10.5281/zenodo.16887800" # DOI of the archived v1 manuscript PDF
+    record_url: "https://zenodo.org/records/16887800"
+    note: "Archived 2025 v1 manuscript deposit; historical metadata, not the current projection."
 
 keywords:
   - "Quadray coordinates"
