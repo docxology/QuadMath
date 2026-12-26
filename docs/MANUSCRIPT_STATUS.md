@@ -73,6 +73,8 @@ The local macOS build previously failed to load the required DejaVu fonts;
 source validation or an alternate-font diagnostic is not evidence that this
 production-font build succeeded.
 
+`docs/manuscript/config.yaml` describes the current scripted projection: `paper.version` and `paper.date` agree with the current source release, `publication.release_status` is `unreleased`, and no current deposit DOI is declared. The archived v1 PDF metadata (version 1.0.0, date 2025-08-16, DOI 10.5281/zenodo.16887800) is retained only under `publication.archived_v1` as historical provenance and must not be read as metadata for the current projection. A regression test asserts this separation.
+
 Zenodo preserves the [v1 manuscript PDF](https://zenodo.org/records/16887800) and the [0.1 software snapshot](https://zenodo.org/records/16887791) in separate deposits. GitHub release assets identify their archived versions. Neither their page
 counts nor old render/test statistics describe a changed `main` checkout.
 Current release and verification boundaries are in the [changelog](../CHANGELOG.md)

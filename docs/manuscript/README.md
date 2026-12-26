@@ -43,6 +43,10 @@ Its PNG counterpart is embedded in the manuscript for the PDF toolchain.
 The regression, categorical and simplex figures label their actual models,
 units, feasible domains and recorded rather than presumed convergence.
 
+## Current projection metadata versus the archived v1 deposit
+
+`config.yaml` describes the current scripted projection: its `paper.version` and `paper.date` match the current source release, `publication.release_status` is `unreleased`, and it declares no current deposit DOI. Archived v1 publication metadata (version 1.0.0, date 2025-08-16, DOI `10.5281/zenodo.16887800`) lives only under `publication.archived_v1` as historical provenance, not as an identity for a fresh render.
+
 ## Distinguish template compatibility from a successful PDF build
 
 This layout supplies numbered chapters, fenced preamble, bibliography and
