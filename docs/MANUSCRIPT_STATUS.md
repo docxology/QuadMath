@@ -26,11 +26,11 @@ OUT="$(mktemp -d)"
 export MPLBACKEND=Agg
 export QUADMATH_OUTPUT_DIR="$OUT"
 export UV_PROJECT_ENVIRONMENT="$OUT/environment"
-uv run --python 3.13 --group dev python quadmath/scripts/make_all_figures.py
-uv run --python 3.13 --group dev python quadmath/scripts/generate_glossary.py
-uv run --python 3.13 --group dev python quadmath/scripts/validate_markdown.py --strict
-uv run --python 3.13 --group dev python docs/manuscript/port_from_source.py --figures-dir "$OUT/figures"
-uv run --python 3.13 --group dev python docs/development/check_links.py
+uv run --locked --python 3.13 --group dev python quadmath/scripts/make_all_figures.py
+uv run --locked --python 3.13 --group dev python quadmath/scripts/generate_glossary.py
+uv run --locked --python 3.13 --group dev python quadmath/scripts/validate_markdown.py --strict
+uv run --locked --python 3.13 --group dev python docs/manuscript/port_from_source.py --figures-dir "$OUT/figures"
+uv run --locked --python 3.13 --group dev python docs/development/check_links.py
 ```
 
 The figure runner's `FIGURE_SCRIPTS` list defines which generators run.
@@ -106,9 +106,9 @@ cd "$renderer/projects/working/QuadMath"
 git checkout --detach "$source_commit"
 printf '\n/output/\n' >> .git/info/exclude
 
-uv run --frozen --python 3.13 python quadmath/scripts/validate_markdown.py --strict
-uv run --frozen --python 3.13 python docs/development/check_links.py .
-uv run --frozen --python 3.13 python docs/manuscript/geometry_evidence.py
+uv run --locked --python 3.13 python quadmath/scripts/validate_markdown.py --strict
+uv run --locked --python 3.13 python docs/development/check_links.py .
+uv run --locked --python 3.13 python docs/manuscript/geometry_evidence.py
 mkdir -p output/figures
 cp docs/figures/*.png output/figures/
 
@@ -117,7 +117,7 @@ uv sync --locked
 uv run --no-sync python scripts/pipeline/stage_03_render.py --project working/QuadMath
 (
   cd "$renderer/projects/working/QuadMath"
-  uv run --frozen --python 3.13 python quadmath/scripts/link_web_equations.py output
+  uv run --locked --python 3.13 python quadmath/scripts/link_web_equations.py output
 )
 uv run --no-sync python scripts/pipeline/stage_04_validate.py --project working/QuadMath
 printf '%s\n' "$renderer/projects/working/QuadMath/output"
