@@ -17,7 +17,7 @@ owns setup, isolation and production-font rendering requirements.
 ## Port only the current source; do not retain repair shims
 
 ```bash
-uv run --python 3.13 --group dev python docs/manuscript/port_from_source.py --figures-dir /path/to/isolated-run/figures
+uv run --locked --python 3.13 --group dev python docs/manuscript/port_from_source.py --figures-dir /path/to/isolated-run/figures
 ```
 
 The porter rebases images to the shared figure directory and uses public
@@ -61,7 +61,7 @@ QuadMath checkout, use the Python 3.13 environment in the
 and pass the output directory from that run.
 
 ```bash
-uv run --frozen --python 3.13 python quadmath/scripts/link_web_equations.py output
+uv run --locked --python 3.13 python quadmath/scripts/link_web_equations.py output
 ```
 
 The step reads numbered equation entries from the combined PDF's auxiliary
