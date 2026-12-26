@@ -531,3 +531,5 @@ __all__ = [
     "generate_markdown_table",
     "inject_between_markers",
 ]
+
+__version__ = "0.7.0"
