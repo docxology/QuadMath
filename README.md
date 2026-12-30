@@ -25,7 +25,7 @@ See [figure destinations and reproduction](#figure-and-manuscript-generation).
 
 ## Status & Next Actions
 
-This checkout declares version **0.7.0**. The published [0.7.0 release](https://github.com/docxology/QuadMath/releases/tag/0.7.0) includes the wheel, source distribution, PDF, TeX, and verification receipts. [Workflow runs](https://github.com/docxology/QuadMath/actions) report verification by commit. The [v1 manuscript PDF](https://zenodo.org/records/16887800) is a separate 2025 deposit. See the [release notes](CHANGELOG.md),
+The development version is **2026.12.29**. The published [0.7.0 release](https://github.com/docxology/QuadMath/releases/tag/0.7.0) includes the wheel, source distribution, PDF, TeX, and verification receipts. [Workflow runs](https://github.com/docxology/QuadMath/actions) report verification by commit. The [v1 manuscript PDF](https://zenodo.org/records/16887800) is a separate 2025 deposit. See the [release notes](CHANGELOG.md),
 [manuscript status](docs/MANUSCRIPT_STATUS.md) and [backlog](docs/maintenance.md).
 Test counts and coverage results belong to dated run receipts, not permanent
 claims about this checkout.

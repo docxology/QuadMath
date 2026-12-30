@@ -532,4 +532,4 @@ __all__ = [
     "inject_between_markers",
 ]
 
-__version__ = "0.7.0"
+__version__ = "2026.12.29"

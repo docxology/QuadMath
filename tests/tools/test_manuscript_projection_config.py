@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 import tomllib
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -31,7 +32,7 @@ def _block_fields(lines: list[str], header: str, indent: int) -> dict[str, str]:
     return fields
 
 
-def test_projection_config_matches_current_source_release():
+def test_projection_config_matches_current_source():
     lines = CONFIG.read_text(encoding="utf-8").splitlines()
     paper = _block_fields(lines, "paper", 0)
     publication = _block_fields(lines, "publication", 0)
@@ -42,9 +43,15 @@ def test_projection_config_matches_current_source_release():
         changelog,
         re.MULTILINE,
     )
-    assert heading, "CHANGELOG has no dated heading for the current version"
     assert paper["version"] == version
-    assert paper["date"] == heading.group(1)
+    if f"## [{version}] (planned)" in changelog.splitlines():
+        assert heading is None
+        assert re.fullmatch(r"\d{4}\.\d{1,2}\.\d{1,2}(?:\.\d+)?", version)
+        year, month, day = map(int, version.split(".")[:3])
+        assert paper["date"] == date(year, month, day).isoformat()
+    else:
+        assert heading, "CHANGELOG has no dated heading for the current version"
+        assert paper["date"] == heading.group(1)
     assert publication["release_status"] == "unreleased"
     assert "doi" not in publication
 

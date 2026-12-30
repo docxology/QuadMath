@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [2026.12.29] (planned)
+
+### Changed
+
+- Use calendar versions for development snapshots. The citation identifies
+  the published 0.7.0 release separately from the current source.
+
 ## 0.7.0 — 2026-11-09
 
 ### Statistical geometry, stable fitting and honest examples
