@@ -8,7 +8,8 @@ owns setup, isolation and production-font rendering requirements.
 
 | Files | Role | Editing rule |
 |---|---|---|
-| Numbered chapters, `preamble.md` | Projection of `docs/chapters/` | Edit source, regenerate glossary if needed, then re-port |
+| `00_abstract.md` | Separately authored overview outside the chapter port | Align with the current development version |
+| Ported numbered chapters, `preamble.md` | Projection of `docs/chapters/` | Edit source, regenerate glossary if needed, then re-port |
 | `98_symbols_glossary.md` | Projection of source chapter `10` | Regenerate through `generate_glossary.py`, not here |
 | `99_resources.md` | Projection of source chapter `07` | Edit canonical bibliography prose and re-port |
 | `docs/figures/` | Required generated raster assets and graphical-abstract SVG companion | Regenerate through the owning figure scripts, then re-port |
@@ -45,7 +46,7 @@ units, feasible domains and recorded rather than presumed convergence.
 
 ## Current projection metadata versus the archived v1 deposit
 
-`config.yaml` describes the current scripted projection: its `paper.version` and `paper.date` match the current source release, `publication.release_status` is `unreleased`, and it declares no current deposit DOI. Archived v1 publication metadata (version 1.0.0, date 2025-08-16, DOI `10.5281/zenodo.16887800`) lives only under `publication.archived_v1` as historical provenance, not as an identity for a fresh render.
+`config.yaml` describes the current scripted projection: its `paper.version` and `paper.date` match the current source snapshot, `publication.release_status` is `unreleased`, and it declares no current deposit DOI. Archived v1 publication metadata (version 1.0.0, date 2025-08-16, DOI `10.5281/zenodo.16887800`) lives only under `publication.archived_v1` as historical provenance, not as an identity for a fresh render.
 
 ## Distinguish template compatibility from a successful PDF build
 
