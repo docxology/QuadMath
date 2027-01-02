@@ -1,5 +1,3 @@
-import pytest
-
 from quadmath.paths import get_repo_root
 
 
@@ -29,9 +27,10 @@ def test_bare_readme_is_not_repo_root(tmp_path):
     Mirrors the src/ layout (README.md, no pyproject.toml) that sent generated
     outputs to src/quadmath/output/ instead of quadmath/output/.
     """
-    nested = tmp_path / "subpkg" / "deeper"
+    (tmp_path / ".git").mkdir()
+    package = tmp_path / "subpkg"
+    nested = package / "deeper"
     nested.mkdir(parents=True)
-    (tmp_path / "README.md").write_text("# Test")
-    
-    with pytest.raises(RuntimeError, match="no repository root"):
-        get_repo_root(start=str(nested))
+    (package / "README.md").write_text("# Test", encoding="utf-8")
+
+    assert get_repo_root(start=str(nested)) == str(tmp_path)

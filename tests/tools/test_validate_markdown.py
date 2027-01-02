@@ -28,6 +28,26 @@ def test_strip_code_fences_removes_fenced_content():
     assert "before" in stripped and "after" in stripped and "end" in stripped
 
 
+def test_validate_images_respects_opening_marker_and_length(tmp_path):
+    chapter = tmp_path / "chapter.md"
+    for marker, other in (("~", "`"), ("`", "~")):
+        for false_end in (marker * 3, marker * 4 + " text", other * 5):
+            chapter.write_text(
+                f"  {marker * 4}markdown\n{false_end}\n"
+                "![Example](inside.png)\n"
+                f"  {marker * 5}  \t\n"
+                "![Figure](outside.png)\n",
+                encoding="utf-8",
+            )
+            assert validate_images([str(chapter)], str(tmp_path)) == [
+                "Missing image: outside.png referenced from chapter.md"
+            ]
+
+
+def test_unclosed_long_fence_keeps_its_example_hidden():
+    assert strip_code_fences("before\n~~~~text\n~~~\ninside") == "before"
+
+
 def test_validate_images_missing_and_present(tmp_path):
     figs = tmp_path / "figures"
     figs.mkdir()

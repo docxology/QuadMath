@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Manuscript validation now ignores examples inside long backtick and tilde
+  fences while continuing to check prose after the closing fence.
+
 ## [2026.12.29] (planned)
 
 ### Changed

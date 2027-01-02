@@ -27,19 +27,16 @@ BARE_URL_PATTERN = re.compile(r"(?<!\]\()https?://\S+")
 def strip_code_fences(text: str) -> str:
     """Remove fenced code blocks (``` / ~~~) so examples are not validated as content."""
     out: List[str] = []
-    in_fence = False
-    fence_marker = ""
+    fence = ""
     for line in text.splitlines():
-        stripped = line.lstrip()
-        if not in_fence and (stripped.startswith("```") or stripped.startswith("~~~")):
-            in_fence = True
-            fence_marker = stripped[:3]
-            continue
-        if in_fence and stripped.startswith(fence_marker):
-            in_fence = False
-            fence_marker = ""
-            continue
-        if not in_fence:
+        stripped = line.strip()
+        if fence:
+            # A closing line contains only the same marker, at least as many times.
+            if len(stripped) >= len(fence) and not stripped.strip(fence[0]):
+                fence = ""
+        elif match := re.match(r"(`{3,}|~{3,})", stripped):
+            fence = match.group(1)
+        else:
             out.append(line)
     return "\n".join(out)
 
